@@ -1,0 +1,50 @@
+connectors:
+  EPS Switches EPS Connector:    
+    type: Molex Micro-Lock Plus
+    subtype: Socket (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505565-1401?qs=5aG0NVq1C4yIeUQ5km9ZQg%3D%3D">505565-1401</a>'
+    manufacturer: Molex
+    pincount: 14
+    pinlabels: [GND, x, x, BAT_ENA_HS, x, SAT_ENA_HS, x, BAT_ENA_LS_POS, x, BAT_ENA_LS_NEG, GND, x, x, x]
+    image:
+      src: images/microlock14-female.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505431-1100?qs=5aG0NVq1C4ycSPAW%252BL91vg%3D%3D">505431-1100</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount        
+
+  EPS Switches FS Connector:
+    type: Harwin Datamate Signal 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8880605?qs=YTmGq4vDpR018Y137i8xLw%3D%3D&srsltid=AfmBOoqIo6JROzH8tM2GC4TNUIdgKSmHixXxXJU0Bl1ECYps-ZAZs2QR">M80-8880605</a>'
+    manufacturer: Harwin
+    pincount: 6
+    pinlabels: [SAT_ENA_HS, BAT_ENA_HS, BAT_ENA_LS_POS, GND, GND, BAT_ENA_LS_NEG]
+    image:
+      src: images/harwin6-female.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+
+cables:
+  EPS Switches Cable:
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 6
+    colors: [YE]
+    length: 9 cm
+    gauge: 28 awg
+
+connections:
+  -
+    - EPS Switches EPS Connector: [6, 4, 8, 1, 11, 10]
+    - EPS Switches Cable: [1 - 6]
+    - EPS Switches FS Connector: [1, 2, 3, 4, 5, 6]

@@ -1,0 +1,15 @@
+*.csv
+*.pickle
+*.pdf
+*.gz
+*.dat
+/variables_*.py
+
+outputs/*
+
+*.txt
+*.json
+!requirements.txt
+
+.vscode
+__pycache__

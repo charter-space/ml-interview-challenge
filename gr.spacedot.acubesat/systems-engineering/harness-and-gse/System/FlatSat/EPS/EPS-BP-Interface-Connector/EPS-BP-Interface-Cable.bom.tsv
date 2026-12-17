@@ -1,0 +1,8 @@
+Id	Description	Qty	Unit	Designators	Manufacturer	MPN
+1	Cable, PVC Hook-up Wire, 2 x 26 mm²	30	cm	EPS BP Interface Cable (twisted2), EPS BP Interface Cable (twisted3), EPS BP Interface Cable (twisted4)	Alpha Wire	
+2	Cable, PVC Hook-up Wire, 3 x 26 mm²	10	cm	EPS BP Interface Cable (twisted5)	Alpha Wire	
+3	Connector, Harwin Datamate Signal, Receptacle Housing, 14 pins	1		EPS BP Interface FS Connector	Harwin	M80-8881405
+4	Connector, Molex Micro-Lock Plus, Socket (Female), 15 pins	1		EPS BP Interface EPS Connector	Molex	505565-1501
+5	Harwin Crimp, Socket (Female)	14		EPS BP Interface FS Connector	Harwin	M80-0130005
+6	Molex Crimp, Socket (Female)	15		EPS BP Interface EPS Connector	Molex	505431-1100
+7	Wire, PVC Hook-up Wire, 26 AWG, BU	10	cm	EPS BP Interface Cable (main)	Alpha Wire	

@@ -1,0 +1,50 @@
+connectors:
+  SU Debug SU Connector:
+    type: Harwin Gecko Debug
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-2041096L0?qs=bVbPTj9FmA2XiPvIucZgBg%3D%3D">G125-2041096L0</a>'
+    manufacturer: Harwin
+    pincount: 10
+    pinlabels: [SWD_CKL, SWDIO, GND, USART2_Tx, UART0_Rx, ERASE, NRST, GND, GND, UART0_Tx]
+    image:
+      src: images/debug-connector.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-0010005?qs=cdolyCy5tGqzjA1%252BF8I77g%3D%3D">G125-0010005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount      
+  
+  SU Debug FS Connector:
+    type: Harwin Gecko Debug
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-2041096L0?qs=bVbPTj9FmA2XiPvIucZgBg%3D%3D">G125-2041096L0</a>'
+    manufacturer: Harwin
+    pincount: 10
+    pinlabels: [UART0_Rx, USART2_Tx, GND, SWDIO, SWD_CLK, UART0_Tx, GND, GND, NRST, ERASE]
+    image:
+      src: images/debug-connector.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-0010005?qs=cdolyCy5tGqzjA1%252BF8I77g%3D%3D">G125-0010005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount      
+  
+cables:
+  SU Debug Cable:
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 10
+    colors: [GN]
+    length: 7 cm
+    gauge: 28 awg  
+
+connections:
+  -
+    - SU Debug SU Connector: [2, 1, 5, 4, 3, 10, 8, 9, 7, 6]
+    - SU Debug Cable: [1 - 10]
+    - SU Debug FS Connector: [4, 5, 1, 2, 3, 6, 7, 8, 9, 10]

@@ -1,0 +1,64 @@
+connectors:
+  RW Interface RW Connector:
+    type: Molex Pico-Lock
+    subtype: Socket (Female)
+    mpn: '<a href="https://gr.mouser.com/ProductDetail/Molex/504051-1001?qs=bvCPb%252BE7ys3y5%252B8u%2F0TCWA%3D%3D">504051-1001</a>'
+    manufacturer: Molex
+    pincount: 10
+    pinlabels: [5V, 5V, RW_SDA, GND, RW_SCK, GND, Chopper_EN, x, RW_IO_1, RW_IO_2]
+    image:
+      src: images/picolock10-1p5mm-female.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/504052-0098?qs=bvCPb%2BE7ys0nO4TH/mtoHw==">504052-0098</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount
+
+  RW Interface FS Connector:
+    type: Harwin Datamate Signal 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8881005?qs=uX34zXG3%2FFSwpLBwEBAU2A%3D%3D&srsltid=AfmBOooIp1C9c0bGxS-LHsOEqx4K8Zz1RrYiGcUoPNl7hhVdDonDNbXB">M80-8881005</a>'
+    manufacturer: Harwin
+    pincount: 10
+    pinlabels: [GND, Chopper_EN, x, RW_IO_1, 5V, GND, RW_SCK, RW_SDA, RW_IO_2, 5V]
+    image:
+      src: images/female-harwin.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+        
+cables:
+  RW Interface Cable (Signal):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 6
+    colors: [PK]
+    length: 6 cm
+    gauge: 28 awg
+
+  RW Interface Cable (Power):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 3
+    colors: [RD]
+    length: 6 cm
+    gauge: 24 awg  
+    
+
+connections:
+  -
+    - RW Interface RW Connector: [3, 5, 6, 7, 9, 10]
+    - RW Interface Cable (Signal): [1 - 6]
+    - RW Interface FS Connector: [8, 7, 6, 2, 4, 9]
+  -
+    - RW Interface RW Connector: [1, 2, 4]
+    - RW Interface Cable (Power): [1, 2, 3]
+    - RW Interface FS Connector: [10, 5, 1]  

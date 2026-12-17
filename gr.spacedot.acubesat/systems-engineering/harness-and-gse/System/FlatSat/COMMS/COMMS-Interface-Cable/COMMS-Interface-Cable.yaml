@@ -1,0 +1,52 @@
+connectors:
+  COMMS Interface COMMS Connector:
+    type: Hirose SignalBee DF11 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Hirose-Connector/DF11-12DS-2C?qs=Ux3WWAnHpjB%2FAlLXro234g%3D%3D&utm_id=22436682676&utm_source=google&utm_medium=cpc&utm_marketing_tactic=emeacorp&gad_source=1&gad_campaignid=22426736763&gbraid=0AAAAADn_wf3tyjF4X29U9-EvMatm91Oul&gclid=Cj0KCQiAxonKBhC1ARIsAIHq_lus6RBYV7ycWq5GGK97mg9lfK1xnL7c17Iu1gQ7npjfF3sQgG9YGgEaAnr0EALw_wcB">DF11-12DS-2C</a>'
+    manufacturer: Hirose
+    pincount: 12
+    pinlabels: [x, COMMS_SWCLK, GND, COMMS_SWDIO, COMMS_NRST, COMMS_JTDO_SWO, GND, COMMS_UART_RX, x, UART_TX, x, GND]
+    image:
+      src: images/female-hirose.png
+    additional_components:
+      -
+        type: Hirose Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Hirose-Connector/DF11-2428SCF?qs=Ux3WWAnHpjBXewiTd4jfsg%3D%3D&srsltid=AfmBOooxIJnW3WEiDLOt6c8fIgmTO6_tpF0_ArN66yMJFm4btCuH2RQV">DF11-2428SCF</a>'
+        manufacturer: Hirose
+        qty_multiplier: pincount 
+    
+  COMMS Interface FS Connector:
+    type: Hirose SignalBee DF11 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Hirose-Connector/DF11-12DS-2C?qs=Ux3WWAnHpjB%2FAlLXro234g%3D%3D&utm_id=22436682676&utm_source=google&utm_medium=cpc&utm_marketing_tactic=emeacorp&gad_source=1&gad_campaignid=22426736763&gbraid=0AAAAADn_wf3tyjF4X29U9-EvMatm91Oul&gclid=Cj0KCQiAxonKBhC1ARIsAIHq_lus6RBYV7ycWq5GGK97mg9lfK1xnL7c17Iu1gQ7npjfF3sQgG9YGgEaAnr0EALw_wcB">DF11-12DS-2C</a>'
+    manufacturer: Hirose
+    pincount: 12
+    pinlabels: [x, COMMS_SWCLK, GND, COMMS_SWDIO, COMMS_NRST, COMMS_JTDO_SWO, GND, COMMS_UART_RX, x, UART_TX, x, GND]
+    image:
+      src: images/female-hirose.png
+    additional_components:
+      -
+        type: Hirose Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Hirose-Connector/DF11-2428SCF?qs=Ux3WWAnHpjBXewiTd4jfsg%3D%3D&srsltid=AfmBOooxIJnW3WEiDLOt6c8fIgmTO6_tpF0_ArN66yMJFm4btCuH2RQV">DF11-2428SCF</a>'
+        manufacturer: Hirose
+        qty_multiplier: pincount 
+    
+
+cables:
+  COMMS Interface Cable:
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 9
+    colors: [BK]
+    length: 10 cm
+    gauge: 28 awg
+    
+
+connections:
+  -
+    - COMMS Interface COMMS Connector: [2 - 8, 10, 12]
+    - COMMS Interface Cable: [1 - 9]
+    - COMMS Interface FS Connector: [2 - 8, 10, 12]

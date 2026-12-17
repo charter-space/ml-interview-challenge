@@ -1,0 +1,50 @@
+connectors:
+  EPS Rail Power EPS Connector:    
+    type: Molex Micro-Lock Plus
+    subtype: Socket (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505565-1501?qs=5aG0NVq1C4zH0mFvyp6FNg%3D%3D">505565-1501</a>'
+    manufacturer: Molex
+    pincount: 15
+    pinlabels: [RAIL_PWR, RAIL_PWR, RAIL_PWR, RAIL_PWR, GND, GND, GND, GND, x, x, x, x, GND, x, x]
+    image:
+      src: images/microlock15-female.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505431-1100?qs=5aG0NVq1C4ycSPAW%252BL91vg%3D%3D">505431-1100</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount        
+
+  EPS Rail Power FS Connector:
+    type: Harwin Datamate Signal 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8881005?qs=uX34zXG3%2FFSwpLBwEBAU2A%3D%3D&srsltid=AfmBOooIp1C9c0bGxS-LHsOEqx4K8Zz1RrYiGcUoPNl7hhVdDonDNbXB">M80-8881005</a>'
+    manufacturer: Harwin
+    pincount: 10
+    pinlabels: [GND, GND, x, RAIL_PWR, RAIL_PWR, GND, GND, GND, RAIL_PWR, RAIL_PWR]
+    image:
+      src: images/female-Harwin.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+
+cables:
+  EPS Rail Power Cable:
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 9
+    colors: [YE]
+    length: 9 cm
+    gauge: 26 awg
+
+connections:
+  -
+    - EPS Rail Power EPS Connector: [1 - 4, 5, 6, 7, 8, 13]
+    - EPS Rail Power Cable: [1 - 9]
+    - EPS Rail Power FS Connector: [5, 4, 9, 10, 1, 2, 6, 7, 8]

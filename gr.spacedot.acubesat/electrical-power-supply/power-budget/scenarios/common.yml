@@ -1,0 +1,25 @@
+$schema: ../lib/scenario.schema.yml
+
+scenario:
+  description: A scenario file including common and sensible defaults to run your simulations
+
+common_attributes:
+  orbit_duration: 94
+
+timeline:
+  "0-3":
+    mode: commissioning
+  "3-8":
+    mode: nominal
+  "8-11":
+    mode: science
+  "11-127":
+    mode: nominal
+  "127-130":
+    mode: science
+  "130-246":
+    mode: nominal
+  "246-249":
+    mode: science
+  "249-365":
+    mode: nominal

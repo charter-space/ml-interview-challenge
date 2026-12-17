@@ -1,0 +1,64 @@
+connectors:  
+  OBC ADM Interface OBC Connector:
+    type: Harwin Datamate Signal 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8881005?qs=uX34zXG3%2FFSwpLBwEBAU2A%3D%3D&srsltid=AfmBOooIp1C9c0bGxS-LHsOEqx4K8Zz1RrYiGcUoPNl7hhVdDonDNbXB">M80-8881005</a>'
+    manufacturer: Harwin
+    pincount: 10
+    pinlabels: [x, GND, SDA_ADM_A, SDA_ADM_B, GND, 3V3, GND, SCK_ADM_A, SCK_ADM_B, GND]
+    image:
+      src: images/female-harwin.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+    
+  OBC ADM Interface FS Connector:
+    type: Harwin Datamate Signal 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8881005?qs=uX34zXG3%2FFSwpLBwEBAU2A%3D%3D&srsltid=AfmBOooIp1C9c0bGxS-LHsOEqx4K8Zz1RrYiGcUoPNl7hhVdDonDNbXB">M80-8881005</a>'
+    manufacturer: Harwin
+    pincount: 10
+    pinlabels: [GND, SCK_ADM_A, SCK_ADM_B, GND, 3V3, GND, SDA_ADM_A, SDA_ADM_B, GND, x]
+    image:
+      src: images/female-harwin.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+
+cables:
+  OBC ADM Interface Cable (signal):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 7
+    colors: [WH, OG, OG, OG, OG, OG, OG]
+    length: 8 cm
+    gauge: 28 awg
+    
+  OBC ADM Interface Cable (power):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 2
+    colors: [RD]
+    length: 8 cm
+    gauge: 24 awg
+    
+
+connections:
+  -
+    - OBC ADM Interface OBC Connector: [3, 4, 5, 7, 8, 9, 10]
+    - OBC ADM Interface Cable (signal): [1 - 7]
+    - OBC ADM Interface FS Connector: [7, 8, 4, 6, 2, 3, 9]
+  -
+    - OBC ADM Interface OBC Connector: [2, 6]
+    - OBC ADM Interface Cable (power): [1, 2]
+    - OBC ADM Interface FS Connector: [1, 5]

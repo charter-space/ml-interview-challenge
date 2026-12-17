@@ -1,0 +1,51 @@
+connectors:  
+  OBC Trace OBC Connector:
+    type: Molex Pico-Lock
+    subtype: Socket (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/503764-0601?qs=d9U39LAeJF0LhKf018GwLw%3D%3D">503764-0601</a>'
+    manufacturer: Molex
+    pincount: 6
+    pinlabels: [OBC_TRACECLK, OBC_TRACED_3, OBC_TRACED_2, OBC_TRACED_1, OBC_TRACED_0, GND]
+    image:
+      src: images/molex-picolock-1mm-female.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://gr.mouser.com/ProductDetail/Molex/503765-0098-Cut-Strip?qs=sGAEpiMZZMvlX3nhDDO4AKddkCyf8%2FuM2o5djN1%252B19Q%3D">503765-0098</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount
+
+  OBC Trace FS Connector:
+    type: Molex C-Grid III
+    subtype: Socket (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/90156-0146?qs=WjPO6T6WDws5aJxnx1yJIw%3D%3D&srsltid=AfmBOooaoQFwhZrdppb6fkExg5yQoevEHcOzPjgGPMpsYzkGkIWCICZN">901560146</a>'
+    manufacturer: Molex
+    pincount: 6
+    pinlabels: [OBC_TRACECLK, OBC_TRACED_0, OBC_TRACED_1, OBC_TRACED_2, OBC_TRACED_3, GND]
+    image:
+      src: images/molex-c-grid-III-female.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://www.mouser.in/ProductDetail/Molex/90119-0121?qs=PvP5v7Eimsm0RtyWLR49kQ%3D%3D&srsltid=AfmBOoprymPg8I4RjNibAiGjKTkuVS7HXTvC4NO7z4wxNjt6AMUiHtz6">901190121</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount
+
+cables:
+  OBC Trace Cable:
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 6
+    colors: [OG]
+    length: 13 cm
+    gauge: 28 awg
+    
+
+connections:
+  -
+    - OBC Trace OBC Connector: [1, 2, 3, 4, 5, 6]
+    - OBC Trace Cable: [1 - 6]
+    - OBC Trace FS Connector: [1, 5, 4, 3, 2, 6]

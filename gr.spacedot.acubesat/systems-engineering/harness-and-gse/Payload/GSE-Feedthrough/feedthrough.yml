@@ -1,0 +1,250 @@
+connectors:
+  Dsub-37:
+    type: D-sub 37
+    subtype: Pin (Male)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Amphenol-Commercial-Products/DC37P064TXLF?qs=MufAK3yimRNIVzj3wlwEgg%3D%3D">DC37P064TXLF</a>'
+    manufacturer: Amphenol
+    pincount: 37
+    pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, Backshell]
+    image:
+      src: icons/Dsub-37.png
+    additional_components:
+      -
+        type: D-sub Crimp
+        subtype: Pin (Male)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Amphenol-Commercial-Products/86563003064LF?qs=wwDKt5ysh3dUQPsUKBWz7Q%3D%3D">649-86563003064LF</a>'
+        manufacturer: Amphenol
+        qty_multiplier: pincount
+      -
+        type: Backshell for Dsub 37
+        mpn: '<a href="">86303640BLF</a>'
+        manufacturer: Amphenol
+        qty: 1 
+        
+  Harwin-Gecko-Power-1:
+    type: Harwin Gecko Power 2
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-2040696L0?qs=bVbPTj9FmA0jQOeRUcBbew%3D%3D">G125-2040696L0</a>'
+    manufacturer: Harwin
+    pincount: 6
+    pinlabels: [3V3, GND, 12V, GND, 5V, GND]
+    image:
+      src: icons/power-connector-1.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-0010005?qs=cdolyCy5tGqzjA1%252BF8I77g%3D%3D">G125-0010005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount
+        
+  Harwin-Gecko-Power-2:
+    type: Harwin Gecko Power 2
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-2040696L0?qs=bVbPTj9FmA0jQOeRUcBbew%3D%3D">G125-2040696L0</a>'
+    manufacturer: Harwin
+    pincount: 6
+    pinlabels: [12V, GND, 3V3, GND, 5V, GND]
+    image:
+      src: icons/power-connector-2.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-0010005?qs=cdolyCy5tGqzjA1%252BF8I77g%3D%3D">G125-0010005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+        
+  Molex-CAN-2:
+    type: Molex Micro-Lock Plus
+    subtype: Socket (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505565-0301?qs=5aG0NVq1C4wn2X464NM0nQ%3D%3D">505565-0301</a>'
+    manufacturer: Molex
+    pincount: 3
+    pinlabels: [CAN_LOW_2, CAN_HIGN_2, GND]
+    image:
+      src: icons/can-connector.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505431-1200?qs=vmHwEFxEFR8Cz8Xi4BHk4g%3D%3D">505431-1200</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount       
+        
+  Molex-CAN-1:
+    type: Molex Micro-Lock Plus
+    subtype: Socket (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505565-0301?qs=5aG0NVq1C4wn2X464NM0nQ%3D%3D">505565-0301</a>'
+    manufacturer: Molex
+    pincount: 3
+    pinlabels: [CAN_LOW_1, CAN_HIGN_1, GND]
+    image:
+      src: icons/can-connector.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505431-1200?qs=vmHwEFxEFR8Cz8Xi4BHk4g%3D%3D">505431-1200</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount        
+        
+  Harwin-Gecko-Debug:
+    type: Harwin Gecko Debug
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-2041096L0?qs=bVbPTj9FmA2XiPvIucZgBg%3D%3D">G125-2041096L0</a>'
+    manufacturer: Harwin
+    pincount: 10
+    pinlabels: [SWD_CKL, SWDIO, x, USART2_Tx, UART0_Rx, x, x, x, x, UART0_Tx]
+    image:
+      src: icons/debug-connector.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-0010005?qs=cdolyCy5tGqzjA1%252BF8I77g%3D%3D">G125-0010005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount      
+        
+  Hidden1: &hidden
+    pincount: 4
+    show_name: false
+    show_pincount: false
+    ignore_in_bom: true   
+    
+  Hidden2:
+    <<: *hidden
+        
+  Hidden3:
+    <<: *hidden  
+    
+  Hidden4:
+    <<: *hidden  
+        
+cables:
+  Unconnected Cable 1:
+    category: bundle
+    type: PTFE Hook-up Wire
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Alpha-Wire/2843-1-BK005?qs=68D1tbQzme7xuPUfyjokbA%3D%3D">2843/1 BK005</a>'
+    manufacturer: Alpha Wire
+    wirecount: 4
+    colors: [GN, GN, GN, GN]
+    length: 123 cm
+    gauge: 26 awg
+    notes: |
+      Wires are left unconnected on both sides.
+    
+  Unconnected Cable 2:
+    category: bundle
+    type: PTFE Hook-up Wire
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Alpha-Wire/2843-1-BK005?qs=68D1tbQzme7xuPUfyjokbA%3D%3D">2843/1 BK005</a>'
+    manufacturer: Alpha Wire
+    wirecount: 4
+    colors: [GN, GN, GN, GN]
+    length: 123 cm
+    gauge: 26 awg
+    notes: |
+      Wires are left unconnected on both sides.
+    
+  Power Cable:
+    category: bundle
+    type: PTFE Hook-up Wire
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Alpha-Wire/2843-1-BK005?qs=68D1tbQzme7xuPUfyjokbA%3D%3D">2843/1 BK005</a>'
+    manufacturer: Alpha Wire
+    wirecount: 12
+    colors: [BU, BU, BU, BU, BU, BU, RD, RD, RD, RD, RD, RD]
+    length: 123 cm
+    gauge: 26 awg
+    
+  CAN Cable:
+    category: bundle
+    type: PTFE Hook-up Wire
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Alpha-Wire/2843-1-BK005?qs=68D1tbQzme7xuPUfyjokbA%3D%3D">2843/1 BK005</a>'
+    manufacturer: Alpha Wire
+    wirecount: 4
+    colors: [BK, BK, BK, BK]
+    length: 123 cm
+    gauge: 26 awg 
+    shield: true
+    notes: |
+      Wires CAN_LOW_2 and CAN_HIGH_2 are a twisted pair 
+      with 120 Ohms differential impedance. 
+      Wires CAN_LOW_1 and CAN_HIGH_1 are a twisted pair 
+      with 120 Ohms differential impedance.
+      Wires CAN_LOW_2, CAN_HIGH_2, CAN_LOW_1 and CAN_HIGH_1
+      have a common shield. The shield is terminated on the
+      Dsub Backshell and on the GND pins of the 2 connectors.
+    
+  Debug Cable:
+    category: bundle
+    type: PTFE Hook-up Wire
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Alpha-Wire/2843-1-BK005?qs=68D1tbQzme7xuPUfyjokbA%3D%3D">2843/1 BK005</a>'
+    manufacturer: Alpha Wire
+    wirecount: 5
+    colors: [OG, OG, OG, OG, OG]
+    length: 123 cm
+    gauge: 26 awg  
+    
+
+connections:
+  -
+    - Dsub-37: [1 - 6]
+    - Power Cable: [1 - 6]
+    - Harwin-Gecko-Power-1: [5, 2, 1, 4, 3, 6]
+    
+  -
+    - Dsub-37: [1 - 6]
+    - Power Cable: [7 - 12]
+    - Harwin-Gecko-Power-2: [5, 2, 3, 4, 1, 6] 
+    
+  -
+    - Dsub-37: [30, 31, 33, 34, 17]
+    - Debug Cable: [1 - 5]
+    - Harwin-Gecko-Debug: [1, 2, 4, 5, 10]  
+  
+  -
+    - Dsub-37: [7, 8, Backshell]
+    - CAN Cable: [1, 2, s]
+    - Molex-CAN-2: [1, 2, 3]
+  
+  -
+    - Dsub-37: [9, 10, Backshell]
+    - CAN Cable: [3, 4, s]
+    - Molex-CAN-1: [1, 2, 3] 
+    
+  -
+    - Hidden1: [1-4]
+    - Unconnected Cable 1: [1 - 4]
+    - Hidden2: [1-4]
+
+  -
+    - Hidden3: [1-4]
+    - Unconnected Cable 2: [1 - 4]
+    - Hidden4: [1-4]
+    
+    
+tweak:
+  override:
+    Hidden1:
+      shape: none
+      style: invis 
+    Hidden2:
+      shape: none
+      style: invis 
+    Hidden3:
+      shape: none
+      style: invis 
+    Hidden4:
+      shape: none
+      style: invis 
+  append: |
+    subgraph cluster1 {
+      label="Feedthrough Cable"
+      style=dotted
+      "Unconnected Cable 1"
+      "Unconnected Cable 2"
+      "Power Cable"
+      "CAN Cable"
+      "Debug Cable"
+    }   
+    

@@ -1,0 +1,103 @@
+connectors:
+  EPS BP Interface EPS Connector:    
+    type: Molex Micro-Lock Plus
+    subtype: Socket (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505565-1501?qs=5aG0NVq1C4zH0mFvyp6FNg%3D%3D">505565-1501</a>'
+    manufacturer: Molex
+    pincount: 15
+    pinlabels: [HEATERS_ON, GND, TH_R_BATT1, TH_R_BATT0, x, x, x, VBAT_POS, VBAT_POS, VBAT_POS, VBAT_NEG, VBAT_NEG, VBAT_NEG, x, x]
+    image:
+      src: images/microlock15-female.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505431-1100?qs=5aG0NVq1C4ycSPAW%252BL91vg%3D%3D">505431-1100</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount        
+  
+  EPS BP Interface FS Connector:
+    type: Harwin Datamate Signal 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8881405?qs=%252BXTEyIuDaUovV4KV9rUeUg%3D%3D&srsltid=AfmBOoqH7SgPyi_J38wruDt6mNYjUzUPNdwh-DbRH5qxdNyKTuH1TqTq">M80-8881405</a>'
+    manufacturer: Harwin
+    pincount: 14
+    pinlabels: [TH_R_BATT1, GND, x, VBAT_POS, VBAT_POS, VBAT_POS, HEATERS_ON, TH_R_BATT0, x, VBAT_NEG, VBAT_NEG, VBAT_NEG, x, x]
+    image:
+      src: images/harwin-BP-female.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+
+cables:
+  EPS BP Interface Cable (main):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 1
+    colors: [BU]
+    length: 10 cm
+    gauge: 26 awg
+
+  EPS BP Interface Cable (twisted2): 
+    category: twisted_pair
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 2
+    gauge: 26
+    colors: [RD, BK]
+    length: 10 cm
+
+  EPS BP Interface Cable (twisted3): 
+    category: twisted_pair
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 2
+    gauge: 26
+    colors: [RD, BK]
+    length: 10 cm
+
+  EPS BP Interface Cable (twisted4): 
+    category: twisted_pair
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 2
+    gauge: 26
+    colors: [RD, BK]
+    length: 10 cm
+
+  EPS BP Interface Cable (twisted5): 
+    category: twisted_pair
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 3
+    gauge: 26
+    colors: [WH, WH, BK]
+    length: 10 cm
+
+connections:
+  -
+    - EPS BP Interface EPS Connector: [1]
+    - EPS BP Interface Cable (main): [1]
+    - EPS BP Interface FS Connector: [7]
+  -
+    - EPS BP Interface EPS Connector: [8, 13]
+    - EPS BP Interface Cable (twisted2): [1, 2]
+    - EPS BP Interface FS Connector: [4, 12]
+  -
+    - EPS BP Interface EPS Connector: [9, 12]
+    - EPS BP Interface Cable (twisted3): [1, 2]
+    - EPS BP Interface FS Connector: [5, 11]
+  -
+    - EPS BP Interface EPS Connector: [10, 11]
+    - EPS BP Interface Cable (twisted4): [1, 2]
+    - EPS BP Interface FS Connector: [6, 10]
+  -
+    - EPS BP Interface EPS Connector: [3, 4, 2]
+    - EPS BP Interface Cable (twisted5): [1, 2, 3]
+    - EPS BP Interface FS Connector: [1, 8, 2]
+

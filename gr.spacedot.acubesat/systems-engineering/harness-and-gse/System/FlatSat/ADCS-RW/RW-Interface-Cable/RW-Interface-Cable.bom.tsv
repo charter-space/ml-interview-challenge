@@ -1,0 +1,7 @@
+Id	Description	Qty	Unit	Designators	Manufacturer	MPN
+1	Connector, Harwin Datamate Signal, Receptacle Housing, 10 pins	1		RW Interface FS Connector	Harwin	M80-8881005
+2	Connector, Molex Pico-Lock, Socket (Female), 10 pins	1		RW Interface RW Connector	Molex	504051-1001
+3	Harwin Crimp, Socket (Female)	10		RW Interface FS Connector	Harwin	M80-0130005
+4	Molex Crimp, Socket (Female)	10		RW Interface RW Connector	Molex	504052-0098
+5	Wire, PVC Hook-up Wire, 24 AWG, RD	18	cm	RW Interface Cable (Power)	Alpha Wire	
+6	Wire, PVC Hook-up Wire, 28 AWG, PK	36	cm	RW Interface Cable (Signal)	Alpha Wire	

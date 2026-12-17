@@ -1,0 +1,54 @@
+connectors:
+  SU PCB Connector:
+    type: Micro-Lock Plus
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505565-0401?qs=5aG0NVq1C4yTHWAqprONSQ%3D%3D">5055650401</a>'
+    manufacturer: Molex
+    pincount: 4
+    pinlabels: [Flow_Pump_Phase_A-, Flow_Pump_Phase_A+, Flow_Pump_Phase_B-, Flow_Pump_Phase_B+]
+    image:
+      src: Molex.jpg
+    additional_components:
+      -
+        type: Micro-Lock Plus Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505431-1200?qs=vmHwEFxEFR8Cz8Xi4BHk4g%3D%3D">5054311200</a>'
+        manufacturer: Molex
+        qty_multiplier: populated
+        
+  Pump:
+    type: Low Pressure Pump
+    mpn: mzr-2921 
+    manufacturer: HNP Mikrosysteme
+    pincount: 4
+    pinlabels: [Flow_Pump_Phase_A-, Flow_Pump_Phase_A+, Flow_Pump_Phase_B-, Flow_Pump_Phase_B+]
+    image:
+      src: Pump-Pins.png
+    notes: |
+      There are specific guidelines for cable soldering on the pump provided 
+      by the motor manufacturer that should be followed, if possible.
+      Link to the Application Note 
+      https://www.faulhaber.com/fileadmin/Import/Media/AN007_EN.pdf
+
+
+cables:
+  Pump Cable:
+    category: bundle
+    type: PTFE Hook-up Wire
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Alpha-Wire/2843-1-BK005?qs=68D1tbQzme7xuPUfyjokbA%3D%3D">2843/1 BK005</a>'
+    manufacturer: Alpha Wire
+    wirecount: 4
+    colors: [GN]
+    length: 40 cm
+    gauge: 26 awg
+    
+connections:
+  -
+    - SU PCB Connector: [1 - 4]
+    - Pump Cable: [1 - 4]
+    - Pump: [1 - 4]
+    
+tweak:
+  override:
+    graph:
+      ranksep: '3'

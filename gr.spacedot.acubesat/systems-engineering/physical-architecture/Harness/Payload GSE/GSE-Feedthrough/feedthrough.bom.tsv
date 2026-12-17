@@ -1,0 +1,14 @@
+Id	Description	Qty	Unit	Designators	Manufacturer	MPN
+1	Backshell for Dsub 37	1		Dsub-37	Amphenol	86303640BLF
+2	Connector, D-sub 37, Pin (Male), 37 pins	1		Dsub-37	Amphenol	DC37P064TXLF
+3	Connector, Harwin Gecko Debug, Receptacle Housing, 10 pins	1		Harwin-Gecko-Debug	Harwin	G125-2041096L0
+4	Connector, Harwin Gecko Power 2, Receptacle Housing, 6 pins	2		Harwin-Gecko-Power-1, Harwin-Gecko-Power-2	Harwin	G125-2040696L0
+5	Connector, Molex Micro-Lock Plus, Socket (Female), 3 pins	2		Molex-CAN-1, Molex-CAN-2	Molex	505565-0301
+6	D-sub Crimp, Pin (Male)	37		Dsub-37	Amphenol	649-86563003064LF
+7	Harwin Crimp, Socket (Female)	22		Harwin-Gecko-Debug, Harwin-Gecko-Power-1, Harwin-Gecko-Power-2	Harwin	G125-0010005
+8	Molex Crimp, Socket (Female)	6		Molex-CAN-1, Molex-CAN-2	Molex	505431-1200
+9	Wire, PTFE Hook-up Wire, 26 AWG, BK	492	cm	CAN Cable	Alpha Wire	2843/1 BK005
+10	Wire, PTFE Hook-up Wire, 26 AWG, BU	738	cm	Power Cable	Alpha Wire	2843/1 BK005
+11	Wire, PTFE Hook-up Wire, 26 AWG, GN	984	cm	Unconnected Cable 1, Unconnected Cable 2	Alpha Wire	2843/1 BK005
+12	Wire, PTFE Hook-up Wire, 26 AWG, OG	615	cm	Debug Cable	Alpha Wire	2843/1 BK005
+13	Wire, PTFE Hook-up Wire, 26 AWG, RD	738	cm	Power Cable	Alpha Wire	2843/1 BK005

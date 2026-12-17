@@ -1,0 +1,81 @@
+connectors:  
+  OBC SU Interface OBC Connector:
+    type: Datamate L-tek
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8881205?qs=kTxNlCz8ZOTfTWvY21351A%3D%3D&srsltid=AfmBOoqocdb7iXyjO8PIHTmlpdBlFxJ3jUsJraizx9mVFSc5H5GJWc14">M80-8881205</a>'
+    manufacturer: Harwin
+    pincount: 12
+    pinlabels: [x, GND, GND, CAN_HIGH_2, CAN_LOW_1, CAN_HIGH_1, 5V, GND, x, CAN_LOW_2, SWD_CLK, SWDIO]
+    image:
+      src: images/obc-su-harwin.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+    
+  OBC SU Interface FS Connector:
+    type: Datamate L-tek
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8881205?qs=kTxNlCz8ZOTfTWvY21351A%3D%3D&srsltid=AfmBOoqocdb7iXyjO8PIHTmlpdBlFxJ3jUsJraizx9mVFSc5H5GJWc14">M80-8881205</a>'
+    manufacturer: Harwin
+    pincount: 12
+    pinlabels: [GND, CAN_LOW_2, CAN_HIGH_2, GND, CAN_HIGH_1, CAN_LOW_1, 5V, x, x, SWDIO, SWD_CLK, GND]
+    image:
+      src: images/obc-su-harwin.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+
+cables:
+  OBC SU Interface Cable (signal):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 2
+    colors: [OG, GN]
+    length: 8 cm
+    gauge: 28 awg
+    
+  OBC SU Interface Cable (power):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 2
+    colors: [RD]
+    length: 8 cm
+    gauge: 24 awg
+
+  OBC SU Interface Cable (CAN):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 6
+    colors: [BN, WH, BK, BN, WH, BK]
+    length: 8 cm
+    gauge: 26 awg 
+    notes:
+      Wires CAN_LOW_2 and CAN_HIGH_2 are a twisted pair 
+      with 120 Ohms differential impedance. 
+      Wires CAN_LOW_1 and CAN_HIGH_1 are a twisted pair 
+      with 120 Ohms differential impedance.
+
+connections:
+  -
+    - OBC SU Interface OBC Connector: [11, 12]
+    - OBC SU Interface Cable (signal): [1, 2]
+    - OBC SU Interface FS Connector: [11, 10]
+  -
+    - OBC SU Interface OBC Connector: [8, 7]
+    - OBC SU Interface Cable (power): [1, 2]
+    - OBC SU Interface FS Connector: [12, 7]
+  -
+    - OBC SU Interface OBC Connector: [5, 6, 3, 10, 4, 2]
+    - OBC SU Interface Cable (CAN): [1 - 6]
+    - OBC SU Interface FS Connector: [6, 5, 4, 2, 3, 1]

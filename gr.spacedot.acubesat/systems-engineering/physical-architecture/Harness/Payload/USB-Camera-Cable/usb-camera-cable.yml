@@ -1,0 +1,42 @@
+connectors:
+  USB Camera Connector:
+    type: Micro USB 3.0 Connector
+    subtype: Plug (Male)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Same-Sky/UP3-MIBV-4-CM?qs=5mqXD9RfOg3SYfXSvr%252BxTQ%3D%3D">UP3-MIBV-4-CM</a>'
+    manufacturer: Same Sky
+    pincount: 10
+    pinlabels: [USB_Vcc, USB-, USB+, USB_ID, GND, 'x', 'x', 'x', 'x', 'x']
+    image:
+      src: camera-usb.png
+  
+  USB PCB Connector:
+    type: Micro USB 2.0 Connector
+    subtype: Receptacle (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/GCT/USB3140-30-0170-0-C?qs=KUoIvG%2F9IlYQ5y%252BQm2TPIg%3D%3D">USB3140-30-0170-0-C</a>'
+    manufacturer: Global Connector Technology (GCT)
+    pinlabels: [USB_Vcc, USB-, USB+, USB_ID, GND]
+    image:
+      src: pcb-mate.png
+  
+cables:
+  USB Camera Cable:
+    category: bundle
+    type: PTFE Hook-up Wire
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Alpha-Wire/2843-1-BK005?qs=68D1tbQzme7xuPUfyjokbA%3D%3D">2843/1 BK005</a>'
+    manufacturer: Alpha Wire
+    wirecount: 5
+    colors: [RD]
+    length: 22 cm
+    gauge: 26 awg
+    notes: "The USB D+ and D- signals should be \n90 Ohm differential impedance twisted pair"
+    
+connections:
+  -
+    - USB Camera Connector: [1, 2, 3, 4, 5]
+    - USB Camera Cable: [1, 2, 3, 4, 5]
+    - USB PCB Connector: [1, 2, 3, 4, 5]
+    
+tweak:
+  override:
+    graph:
+      ranksep: '2'

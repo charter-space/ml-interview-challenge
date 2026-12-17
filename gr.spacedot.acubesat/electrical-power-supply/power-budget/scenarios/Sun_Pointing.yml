@@ -1,0 +1,52 @@
+$schema: ../lib/scenario.schema.yml
+
+scenario:
+  name: "Sun Pointing"
+  description: "LTAN 11:00 SSO (worst orbit), exchange between nadir/sun pointing, worst case"
+
+common_attributes:
+  orbit: SSO
+  ltan: "11:00"
+  orbit_averaging: 8
+
+timeline:
+  "0-3":
+    title: LEOP and Commissioning
+    mode: commissioning
+    attitude: tumbling
+  "3-8":
+    mode: nominal
+    periodic: &pointing_dance
+      "0-60":
+        attitude: nadirpointing # Morning GS pass
+      "60-153":
+        attitude: tumbling # Tumbling until ADCS points after eclipse. Set to 1000 second / (1-37%)/94min * 94min * 7 orbits
+      "153-720":
+        attitude: sunpointing # Sun pointing
+      "720-780":
+        attitude: nadirpointing # Night GS pass
+      "780-873":
+        attitude: tumbling # Tumbling until ADCS points after eclipse.
+      "873-1440":
+        attitude: sunpointing # Sun pointing
+  "8-11":
+    title: Subexperiment Α
+    mode: science
+    attitude: tumbling
+  "11-127":
+    mode: nominal
+    periodic: *pointing_dance
+  "127-130":
+    title: Subexperiment Β
+    mode: science
+    attitude: tumbling
+  "130-246":
+    mode: nominal
+    periodic: *pointing_dance
+  "246-249":
+    title: Subexperiment Γ
+    mode: science
+    attitude: tumbling
+  "249-365":
+    mode: nominal
+    periodic: *pointing_dance

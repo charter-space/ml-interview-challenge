@@ -1,0 +1,50 @@
+connectors:
+  SU Power Interface FS Connector:
+    type: Harwin Gecko Power 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-2040696L0?qs=bVbPTj9FmA0jQOeRUcBbew%3D%3D">G125-2040696L0</a>'
+    manufacturer: Harwin
+    pincount: 6
+    pinlabels: [3V3, GND, 12V, GND, x, x]
+    image:
+      src: images/power-connector-2.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-0010005?qs=cdolyCy5tGqzjA1%252BF8I77g%3D%3D">G125-0010005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount
+
+  SU Power Interface PSU Connector:
+    type: Harwin Gecko Power 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-2040696L0?qs=bVbPTj9FmA0jQOeRUcBbew%3D%3D">G125-2040696L0</a>'
+    manufacturer: Harwin
+    pincount: 6
+    pinlabels: [3V3, GND, 12V, GND, x, x]
+    image:
+      src: images/power-connector-2.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-0010005?qs=cdolyCy5tGqzjA1%252BF8I77g%3D%3D">G125-0010005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+
+cables:
+  SU Power Interface Cable:
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 4
+    colors: [RD]
+    length: 9 cm
+    gauge: 24 awg
+
+connections:
+  -
+    - SU Power Interface FS Connector: [1 - 4]
+    - SU Power Interface Cable: [1 - 4]
+    - SU Power Interface PSU Connector: [1 - 4]

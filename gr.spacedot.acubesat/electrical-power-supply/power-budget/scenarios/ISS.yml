@@ -1,0 +1,46 @@
+$schema: ../lib/scenario.schema.yml
+
+scenario:
+  name: ISS
+  description: Nominal ISS scenario, 20 deg roll
+
+common_attributes:
+  orbit: ISS
+
+timeline:
+  "0-3":
+    title: LEOP and Commissioning
+    mode: commissioning
+    attitude: 5°
+  "3-8":
+    mode: nominal
+    periodic: &pointing_dance
+      "0-60":
+        attitude: 5° # Morning GS pass
+      "60-720":
+        attitude: 20° # Sun pointing
+      "720-780":
+        attitude: 5° # Night GS pass
+      "780-1440":
+        attitude: 20° # Sun pointing
+  "8-11":
+    title: Subexperiment Α
+    mode: science
+    attitude: 5° # I don't have the spinning files...
+  "11-127":
+    mode: nominal
+    periodic: *pointing_dance
+  "127-130":
+    title: Subexperiment Β
+    mode: science
+    attitude: 5°
+  "130-246":
+    mode: nominal
+    periodic: *pointing_dance
+  "246-249":
+    title: Subexperiment Γ
+    mode: science
+    attitude: 5°
+  "249-365":
+    mode: nominal
+    periodic: *pointing_dance

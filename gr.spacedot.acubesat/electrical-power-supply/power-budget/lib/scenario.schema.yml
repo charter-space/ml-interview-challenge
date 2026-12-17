@@ -1,0 +1,139 @@
+$id: https://gitlab.com/acubesat/eps/power-budget/-/blob/master/lib/scenario.schema.yml
+$schema: http://json-schema.org/draft-07/schema
+additionalProperties: true
+description: A scenario for a satellite mission
+definitions:
+    common_properties:
+        type: object
+        properties: &common_properties
+            altitude:
+                examples: [550km]
+                description: Orbit altitude. Used when searching for a scenario file.
+                type: string
+            ltan:
+                examples: ['11:00']
+                description: Longitudinal Time of the Ascending Node. Used when searching for a scenario file.
+                type: string
+            orbit:
+                description: An explanation about the purpose of this instance. Used when searching for a scenario file.
+                examples: ['SSO', 'ISS']
+                type: string
+            attitude:
+                description: Description of orbit attitude, as specified in the analysis files
+                examples: [ '0°', '45°', 'spinning' ]
+                type: string
+            mode:
+                description: Current operational mode of the spacecraft, as defined in the modes setting
+                examples: [ 'nominal' ]
+                type: string
+            duration:
+                description: Duration of the STK analysis files
+                examples: [ '2 years' ]
+                type: string
+            roll:
+                description: Specific description of the roll axis
+                type: string
+            yaw:
+                description: Specific description of the yaw axis
+                type: string
+            pitch:
+                description: Specific description of the pitch axis
+                type: string
+required:
+  - "scenario"
+properties:
+    scenario:
+        description: Descriptive summary of the scenario
+        properties:
+            name:
+                type: string
+            description:
+                type: string
+        anyOf:
+            - required: [ "name" ]
+            - required: [ "description" ]
+    common_attributes:
+        type: object
+        additionalProperties: false
+        description: Orbit attributes for the entire mission
+        properties:
+            <<: *common_properties
+            orbit_duration:
+                description: Duration of each orbit in minutes
+                type: number
+                default: 94
+            orbit_averaging:
+                description: Number of orbits to average as an extra plot
+                type: number
+            full_capacity:
+                description: Capacity of the fully charged batteries in Wh
+                type: number
+            initial_capacity:
+                description: Initial capacity of the batteries (start of mission) in Wh
+                type: number
+            mppt_configuration:
+                description: Assignment of solar cells to MPPTs
+                type: object
+            solar_cells:
+                description: Parameters of each solar cell
+                voltage:
+                    description: Maximum power point voltage in worst temperature case, in V
+                    type: number
+                max_current:
+                    description: Maximum power point current in worst temperature case, in A
+                    type: number
+            diode_drop:
+                description: Voltage drop of the blocking diode for parallel series in MPPTs, in V
+                type: number
+            eps_type:
+                description: EPS category
+                enum: [ "ISIS", "NanoAvionics" ]
+    modes:
+        description: Spacecraft modes to define specific operational aspects
+        examples:
+            - { nominal: { consumption: 3.5 }, safe: { consumption: 1.5 } }
+        additionalProperties:
+            description: A spacecraft operational mode
+            type: object
+            additionalProperties: false
+            properties:
+                consumption:
+                    type: number
+                    description: Average power consumption of the spacecraft in Watts
+    timeline:
+        description: "List of all mission phases and the attributes at each mission phase"
+        propertyNames:
+            pattern: ^(.+)\s*-\s*(.+)$
+            description: "Ascending range of days where this mode is active"
+            examples:
+              - "0-3"
+              - "249-365"
+              - "5.7-6.3"
+        additionalProperties:
+            type: object
+            additionalProperties: false
+            properties:
+                <<: *common_properties
+                title:
+                    description: "Display title of the phase"
+                periodic:
+                    type: object
+                    description: A periodic repeating sequence that will take place within the mode
+                    propertyNames:
+                        pattern: ^(.+)\s*-\s*(.+)$
+                        description: Ascending range of minutes where this period is active
+                        examples:
+                        - "0-60"
+                        - "120-240"
+                        - "150.6-151.2"
+                    additionalProperties:
+                        type: object
+                        additionalProperties: false
+                        description: Orbit attributes for this phase
+                        properties:
+                            <<: *common_properties
+
+
+
+
+

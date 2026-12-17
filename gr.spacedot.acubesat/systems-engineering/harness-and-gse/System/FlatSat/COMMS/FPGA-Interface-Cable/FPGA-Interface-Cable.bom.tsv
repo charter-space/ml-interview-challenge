@@ -1,0 +1,5 @@
+Id	Description	Qty	Unit	Designators	Manufacturer	MPN
+1	Connector, Hirose SignalBee DF11, Receptacle Housing, 12 pins	2		FPGA Interface COMMS Connector, FPGA Interface FS Connector	Hirose	DF11-12DS-2C
+2	Hirose Crimp, Socket (Female)	24		FPGA Interface COMMS Connector, FPGA Interface FS Connector	Hirose	DF11-2428SCF
+3	Wire, PVC Hook-up Wire, 24 AWG, BK	16	cm	FPGA Interface Cable (power)	Alpha Wire	
+4	Wire, PVC Hook-up Wire, 28 AWG, RD	80	cm	FPGA Interface Cable (signal)	Alpha Wire	

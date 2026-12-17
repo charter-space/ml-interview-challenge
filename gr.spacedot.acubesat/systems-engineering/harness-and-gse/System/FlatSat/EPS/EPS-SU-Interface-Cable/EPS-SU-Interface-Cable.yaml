@@ -1,0 +1,71 @@
+connectors:
+  EPS SU Interface 3V3 EPS Connector:
+    type: Molex Micro-Lock Plus
+    subtype: Socket (Female)
+    mpn: '<a href="https://gr.mouser.com/ProductDetail/Molex/505565-0401?qs=5aG0NVq1C4yTHWAqprONSQ%3D%3D">505565-0401</a>'
+    manufacturer: Molex
+    pincount: 4
+    pinlabels: [GND, x, 3V3, x]
+    image:
+      src: images/daughterboard-3v3.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505431-1100?qs=5aG0NVq1C4ycSPAW%252BL91vg%3D%3D">505431-1100</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount        
+    
+  EPS SU Interface 12V EPS Connector:
+    type: Molex Micro-Lock Plus
+    subtype: Socket (Female)
+    mpn: '<a href="https://gr.mouser.com/ProductDetail/Molex/505565-0401?qs=5aG0NVq1C4yTHWAqprONSQ%3D%3D">505565-0401</a>'
+    manufacturer: Molex
+    pincount: 4
+    pinlabels: [GND, x, 12V, x]
+    image:
+      src: images/daughterboard-12v.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/505431-1100?qs=5aG0NVq1C4ycSPAW%252BL91vg%3D%3D">505431-1100</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount        
+
+  EPS SU Interface FS Connector:
+    type: Harwin Gecko Power 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-2040696L0?qs=bVbPTj9FmA0jQOeRUcBbew%3D%3D">G125-2040696L0</a>'
+    manufacturer: Harwin
+    pincount: 6
+    pinlabels: [3V3, GND, 12V, GND, x, x]
+    image:
+      src: images/power-connector-2.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/G125-0010005?qs=cdolyCy5tGqzjA1%252BF8I77g%3D%3D">G125-0010005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount
+
+cables:
+  EPS SU Interface Cable:
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 4
+    colors: [YE, YE, YE, GN]
+    length: 14 cm
+    gauge: 26 awg
+
+connections:
+  -
+    - EPS SU Interface 3V3 EPS Connector: [1, 3]
+    - EPS SU Interface Cable: [1, 2]
+    - EPS SU Interface FS Connector: [2, 1]
+  -
+    - EPS SU Interface 12V EPS Connector: [1, 3]
+    - EPS SU Interface Cable: [3, 4]
+    - EPS SU Interface FS Connector: [4, 3]

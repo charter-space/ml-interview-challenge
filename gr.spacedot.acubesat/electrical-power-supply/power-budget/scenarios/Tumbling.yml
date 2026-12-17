@@ -1,0 +1,32 @@
+$schema: ../lib/scenario.schema.yml
+
+scenario:
+  name: "Tumbling"
+  description: "LTAN 11:00 SSO (worst orbit), constant tumbling"
+
+common_attributes:
+  orbit: SSO
+  ltan: "11:00"
+  attitude: tumbling
+
+timeline:
+  "0-3":
+    title: LEOP and Commissioning
+    mode: commissioning
+  "3-8":
+    mode: nominal
+  "8-11":
+    title: Subexperiment Α
+    mode: science
+  "11-127":
+    mode: nominal
+  "127-130":
+    title: Subexperiment Β
+    mode: science
+  "130-246":
+    mode: nominal
+  "246-249":
+    title: Subexperiment Γ
+    mode: science
+  "249-365":
+    mode: nominal

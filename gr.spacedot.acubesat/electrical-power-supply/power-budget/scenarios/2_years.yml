@@ -1,0 +1,20 @@
+scenario:
+  description: Provides an example timeline for a 2-year mission
+
+timeline:
+  "0-3":
+    mode: commissioning
+  "3-8":
+    mode: nominal
+  "8-11":
+    mode: science
+  "11-127":
+    mode: nominal
+  "127-130":
+    mode: science
+  "130-246":
+    mode: nominal
+  "246-249":
+    mode: science
+  "249-728":
+    mode: nominal

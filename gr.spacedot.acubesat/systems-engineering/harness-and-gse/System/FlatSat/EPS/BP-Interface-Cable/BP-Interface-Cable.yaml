@@ -1,0 +1,120 @@
+connectors:
+  BP Interface BP Power Connector:    
+    type: Molex Pico-Lock
+    subtype: Socket (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/504051-0601?qs=bvCPb%252BE7ys2KoBFgs2%2FzNw%3D%3D">504051-0601</a>'
+    manufacturer: Molex
+    pincount: 6
+    pinlabels: [VBAT_POS, VBAT_POS, VBAT_POS, VBAT_NEG, VBAT_NEG, VBAT_NEG]
+    image:
+      src: images/picolock6-1p5mm-female.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/504052-0098?qs=bvCPb%2BE7ys0nO4TH/mtoHw==">504052-0098</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount
+
+  BP Interface BP Data Connector:    
+    type: Molex Pico-Lock
+    subtype: Socket (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/504051-0801?qs=bvCPb%2BE7ys1Le8o6dHRcug%3D%3D">504051-0801</a>'
+    manufacturer: Molex
+    pincount: 8
+    pinlabels: [TH_R_BATT0, TH_R_BATT1, x, x, x, x, GND, HEATERS_ON]
+    image:
+      src: images/picolock8-1p5mm-female.png
+    additional_components:
+      -
+        type: Molex Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Molex/504052-0098?qs=bvCPb%2BE7ys0nO4TH/mtoHw==">504052-0098</a>'
+        manufacturer: Molex
+        qty_multiplier: pincount
+  
+  BP Interface FS Connector:
+    type: Harwin Datamate Signal 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8881405?qs=%252BXTEyIuDaUovV4KV9rUeUg%3D%3D&srsltid=AfmBOoqH7SgPyi_J38wruDt6mNYjUzUPNdwh-DbRH5qxdNyKTuH1TqTq">M80-8881405</a>'
+    manufacturer: Harwin
+    pincount: 14
+    pinlabels: [TH_R_BATT0, GND, VBAT_POS, VBAT_POS, VBAT_POS, VBAT_POS, HEATERS_ON, TH_R_BATT1, GND, VBAT_NEG, VBAT_NEG, VBAT_NEG, VBAT_NEG, VBAT_NEG]
+    image:
+      src: images/harwin-BP-female.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+
+cables:
+  BP Interface Cable (main):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 1
+    colors: [BU]
+    length: 10 cm
+    gauge: 26 awg
+
+  BP Interface Cable (twisted2): 
+    category: twisted_pair
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 2
+    gauge: 26
+    colors: [RD, BK]
+    length: 10 cm
+
+  BP Interface Cable (twisted3): 
+    category: twisted_pair
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 2
+    gauge: 26
+    colors: [RD, BK]
+    length: 10 cm
+
+  BP Interface Cable (twisted4): 
+    category: twisted_pair
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 2
+    gauge: 26
+    colors: [RD, BK]
+    length: 10 cm
+
+  BP Interface Cable (twisted5): 
+    category: twisted_pair
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 3
+    gauge: 26
+    colors: [WH, WH, BK]
+    length: 10 cm
+
+connections:
+  -
+    - BP Interface BP Data Connector: [8]
+    - BP Interface Cable (main): [1]
+    - BP Interface FS Connector: [7]
+  -
+    - BP Interface BP Power Connector: [1, 6]
+    - BP Interface Cable (twisted2): [1, 2]
+    - BP Interface FS Connector: [4, 12]
+  -
+    - BP Interface BP Power Connector: [2, 5]
+    - BP Interface Cable (twisted3): [1, 2]
+    - BP Interface FS Connector: [5, 11]
+  -
+    - BP Interface BP Power Connector: [3, 4]
+    - BP Interface Cable (twisted4): [1, 2]
+    - BP Interface FS Connector: [6, 10]
+  -
+    - BP Interface BP Data Connector: [1, 2, 7]
+    - BP Interface Cable (twisted5): [1, 2, 3]
+    - BP Interface FS Connector: [1, 8, 2]
+

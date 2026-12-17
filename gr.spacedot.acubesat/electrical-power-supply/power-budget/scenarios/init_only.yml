@@ -1,0 +1,6 @@
+scenario:
+  description: Provides an example timeline for a 5-day mission
+
+timeline:
+  "0-5":
+    mode: nominal

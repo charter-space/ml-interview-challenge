@@ -1,0 +1,9 @@
+Id	Description	Qty	Unit	Designators	Manufacturer	MPN
+1	Connector, Datamate L-tek, Receptacle Housing, 12 pins	2		OBC SU Interface FS Connector, OBC SU Interface OBC Connector	Harwin	M80-8881205
+2	Harwin Crimp, Socket (Female)	24		OBC SU Interface FS Connector, OBC SU Interface OBC Connector	Harwin	M80-0130005
+3	Wire, PVC Hook-up Wire, 24 AWG, RD	16	cm	OBC SU Interface Cable (power)	Alpha Wire	
+4	Wire, PVC Hook-up Wire, 26 AWG, BK	16	cm	OBC SU Interface Cable (CAN)	Alpha Wire	
+5	Wire, PVC Hook-up Wire, 26 AWG, BN	16	cm	OBC SU Interface Cable (CAN)	Alpha Wire	
+6	Wire, PVC Hook-up Wire, 26 AWG, WH	16	cm	OBC SU Interface Cable (CAN)	Alpha Wire	
+7	Wire, PVC Hook-up Wire, 28 AWG, GN	8	cm	OBC SU Interface Cable (signal)	Alpha Wire	
+8	Wire, PVC Hook-up Wire, 28 AWG, OG	8	cm	OBC SU Interface Cable (signal)	Alpha Wire	

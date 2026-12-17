@@ -1,0 +1,65 @@
+connectors:
+  FPGA Interface COMMS Connector:
+    type: Hirose SignalBee DF11 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Hirose-Connector/DF11-12DS-2C?qs=Ux3WWAnHpjB%2FAlLXro234g%3D%3D&utm_id=22436682676&utm_source=google&utm_medium=cpc&utm_marketing_tactic=emeacorp&gad_source=1&gad_campaignid=22426736763&gbraid=0AAAAADn_wf3tyjF4X29U9-EvMatm91Oul&gclid=Cj0KCQiAxonKBhC1ARIsAIHq_lus6RBYV7ycWq5GGK97mg9lfK1xnL7c17Iu1gQ7npjfF3sQgG9YGgEaAnr0EALw_wcB">DF11-12DS-2C</a>'
+    manufacturer: Hirose
+    pincount: 12
+    pinlabels: [GND, FPGA_TCK, GND, FPGA_TMS, FPGA_TDI, FPGA_TDO, PS_POR_B, GND, FPGA_UART_RX, FPGA_UART_TX, 3V3, GND]
+    image:
+      src: images/female-hirose.png
+    additional_components:
+      -
+        type: Hirose Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Hirose-Connector/DF11-2428SCF?qs=Ux3WWAnHpjBXewiTd4jfsg%3D%3D&srsltid=AfmBOooxIJnW3WEiDLOt6c8fIgmTO6_tpF0_ArN66yMJFm4btCuH2RQV">DF11-2428SCF</a>'
+        manufacturer: Hirose
+        qty_multiplier: pincount 
+    
+  FPGA Interface FS Connector:
+    type: Hirose SignalBee DF11 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Hirose-Connector/DF11-12DS-2C?qs=Ux3WWAnHpjB%2FAlLXro234g%3D%3D&utm_id=22436682676&utm_source=google&utm_medium=cpc&utm_marketing_tactic=emeacorp&gad_source=1&gad_campaignid=22426736763&gbraid=0AAAAADn_wf3tyjF4X29U9-EvMatm91Oul&gclid=Cj0KCQiAxonKBhC1ARIsAIHq_lus6RBYV7ycWq5GGK97mg9lfK1xnL7c17Iu1gQ7npjfF3sQgG9YGgEaAnr0EALw_wcB">DF11-12DS-2C</a>'
+    manufacturer: Hirose
+    pincount: 12
+    pinlabels: [GND, FPGA_TCK, GND, FPGA_TMS, FPGA_TDI, FPGA_TDO, PS_POR_B, GND, FPGA_UART_RX, FPGA_UART_TX, 3V3, GND]
+    image:
+      src: images/female-hirose.png
+    additional_components:
+      -
+        type: Hirose Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Hirose-Connector/DF11-2428SCF?qs=Ux3WWAnHpjBXewiTd4jfsg%3D%3D&srsltid=AfmBOooxIJnW3WEiDLOt6c8fIgmTO6_tpF0_ArN66yMJFm4btCuH2RQV">DF11-2428SCF</a>'
+        manufacturer: Hirose
+        qty_multiplier: pincount 
+    
+
+cables:
+  FPGA Interface Cable (signal):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 10
+    colors: [RD]
+    length: 8 cm
+    gauge: 28 awg
+
+  FPGA Interface Cable (power):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 2
+    colors: [BK]
+    length: 8 cm
+    gauge: 24 awg
+    
+
+connections:
+  -
+    - FPGA Interface COMMS Connector: [1 - 10]
+    - FPGA Interface Cable (signal): [1 - 10]
+    - FPGA Interface FS Connector: [1 - 10] 
+  -
+    - FPGA Interface COMMS Connector: [11 - 12]
+    - FPGA Interface Cable (power): [1 - 2]
+    - FPGA Interface FS Connector: [11 - 12] 

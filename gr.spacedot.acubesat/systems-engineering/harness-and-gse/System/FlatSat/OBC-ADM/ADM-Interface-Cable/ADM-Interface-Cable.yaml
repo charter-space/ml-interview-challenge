@@ -1,0 +1,56 @@
+connectors:
+  ADM Interface ADM Connector:
+    type: Omnetics Bi-Lobe 
+    subtype: Male - Teflon Wired
+    mpn: '<a href="https://www.omnetics.com/product/a28000-009/">A28000-009</a>'
+    manufacturer: Omnetics
+    pincount: 9
+    pinlabels: [3V3, SDA_ADM_A, GND, SDA_ADM_B, GND, 3V3, SCK_ADM_B, SCK_ADM_A, GND]
+    image:
+      src: images/omnetics-female.png
+
+  ADM Interface FS Connector:
+    type: Harwin Datamate Signal 
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8881005?qs=uX34zXG3%2FFSwpLBwEBAU2A%3D%3D&srsltid=AfmBOooIp1C9c0bGxS-LHsOEqx4K8Zz1RrYiGcUoPNl7hhVdDonDNbXB">M80-8881005</a>'
+    manufacturer: Harwin
+    pincount: 10
+    pinlabels: [GND, SDA_ADM_A, SDA_ADM_B, GND, x, GND, SCK_ADM_A, SCK_ADM_B, GND, 3V3]
+    image:
+      src: images/female-harwin.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+
+cables:
+  ADM Interface Cable (signal):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 5
+    colors: [WH]
+    length: 12 cm
+    gauge: 28 awg
+
+  ADM Interface Cable (power):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 4
+    colors: [RD]
+    length: 12 cm
+    gauge: 24 awg
+    
+connections:
+  -
+    - ADM Interface ADM Connector: [2, 4, 7, 8, 9]
+    - ADM Interface Cable (signal): [1 - 5]
+    - ADM Interface FS Connector: [2, 3, 8, 7, 9]
+  -
+    - ADM Interface ADM Connector: [1, 3, 6, 5]
+    - ADM Interface Cable (power): [1 - 4]
+    - ADM Interface FS Connector: [10, 1, 10, 4]

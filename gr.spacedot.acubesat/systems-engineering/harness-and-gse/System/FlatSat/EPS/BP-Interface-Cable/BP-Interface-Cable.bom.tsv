@@ -1,0 +1,9 @@
+Id	Description	Qty	Unit	Designators	Manufacturer	MPN
+1	Cable, PVC Hook-up Wire, 2 x 26 mm²	30	cm	BP Interface Cable (twisted2), BP Interface Cable (twisted3), BP Interface Cable (twisted4)	Alpha Wire	
+2	Cable, PVC Hook-up Wire, 3 x 26 mm²	10	cm	BP Interface Cable (twisted5)	Alpha Wire	
+3	Connector, Harwin Datamate Signal, Receptacle Housing, 14 pins	1		BP Interface FS Connector	Harwin	M80-8881405
+4	Connector, Molex Pico-Lock, Socket (Female), 6 pins	1		BP Interface BP Power Connector	Molex	504051-0601
+5	Connector, Molex Pico-Lock, Socket (Female), 8 pins	1		BP Interface BP Data Connector	Molex	504051-0801
+6	Harwin Crimp, Socket (Female)	14		BP Interface FS Connector	Harwin	M80-0130005
+7	Molex Crimp, Socket (Female)	14		BP Interface BP Data Connector, BP Interface BP Power Connector	Molex	504052-0098
+8	Wire, PVC Hook-up Wire, 26 AWG, BU	10	cm	BP Interface Cable (main)	Alpha Wire	

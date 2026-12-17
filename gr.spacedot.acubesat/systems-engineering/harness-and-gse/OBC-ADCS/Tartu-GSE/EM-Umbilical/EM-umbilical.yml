@@ -1,0 +1,96 @@
+connectors:
+  Adapter-pcb:
+    type: D-sub 50
+    pinlabels: ['x', 'x', 'x', 'x', 'x', 'GND_1', 'OBC_SWDIO', 'OBC_SWCLK', 'OBC_UART_Tx', 'OBC_UART_Rx', 'CAN1+', 'CAN2+', 'ADCS_VREF', 'ADCS_RESET', 'GND_2', 'ADCS_POWER', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'ADCS_SWCLK', 'ADCS_SWDIO', 'ADCS_UART_Rx', 'ADCS_UART_Tx', 'CAN1-', 'CAN2-', 'OBC_VREF', 'OBC_RESET', 'GND_3', 'OBC_POWER', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x', 'x','Backshell']
+    image:
+      src: icons/Dsub50.png
+    additional_components:
+      -
+        type: D-sub Crimp
+        subtype: Socket (Female)  
+        qty: 50
+      -
+        type: Backshell for Dsub50
+        qty: 1
+  
+  OBC-ADCS-pcb: 
+    type: Samtek Tiger Eye
+    subtype: Socket (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Samtec/ISDF-10-D-M?qs=92ilVni64gwt%252BqrDEhJSWg%3D%3D">ISDF-10-D-M</a>'
+    manufacturer: Samtek
+    pinlabels: [EPS_3V3_ADCS, EPS_3V3_OBC, GND1, GND2, ADCS_VDD, OBC_VDD, ADCS_RESET, OBC_RESET, CAN2-, CAN1-, CAN2+, CAN1+, OBC_UART_Tx, ADCS_UART_Rx, OBC_UART_Rx, ADCS_UART_Tx, MCU_SWCLK, ADCS_SWCLK, MCU_SWDIO, ADCS_SWDIO]
+    image:
+      src: icons/samtec.jpg
+    additional_components:
+      -
+        type: Samtek Crimp
+        subtype: Socket (Female)  
+        qty: 20
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Samtec/CC03R-2830-01-G?qs=sGAEpiMZZMvlX3nhDDO4AG6%252B9joEF4OLxsaqV4THsGc%3D">CC03R-2830-01-G</a>'
+        manufacturer: Samtek
+
+  Voltage-Regulator: 
+    type: Harwin Datamate
+    subtype: Socket (Female)
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8880405?qs=sGAEpiMZZMvlX3nhDDO4AJhJCm3eWr5284aJj%252BzxRVc%3D">M80-8880405</a>'
+    manufacturer: Harwin
+    pinlabels: ['GND_1', 'GND_2', 'ADCS_Power_Supply', 'OBC_Power_Supply']
+    image:
+      src: icons/M80.png
+
+cables:
+  Umbilical-cable:
+    gauge: 28 AWG
+    colors: [BK,BU,BU,BU,BU,BU,GN,GN,GN,GN,GN,RD,RD]
+    
+  Umbilical-cable-CAN-1:
+    gauge: 26 AWG
+    colors: [BN,BN]
+    shield: true
+    notes: |
+      Wires CAN1+ and CAN1- are a twisted pair 
+      with 120 Ohms differential impedance. 
+      They have a common shield that is terminated 
+      on the Dsub Backshell and on a GND pin.
+      
+  Umbilical-cable-CAN-2:
+    gauge: 26 AWG
+    colors: [OG,OG]
+    shield: true
+    notes: |
+      Wires CAN2+ and CAN2- are a twisted pair 
+      with 120 Ohms differential impedance.
+      They have a common shield that is terminated 
+      on the Dsub Backshell and on a GND pin.
+
+    
+  Power-cable:
+    gauge: 24 AWG
+    colors: [BK, BK, RD, RD]
+    
+connections:
+  - 
+    - Adapter-pcb: [GND_1,OBC_SWDIO, OBC_SWCLK, OBC_UART_Tx, OBC_UART_Rx, OBC_RESET, ADCS_SWCLK, ADCS_SWDIO, ADCS_UART_Tx, ADCS_UART_Rx, ADCS_RESET, ADCS_VREF, OBC_VREF]
+    - Umbilical-cable: [1,2,3,4,5,6,7,8,9,10,11,12,13]
+    - OBC-ADCS-pcb: [GND1,MCU_SWDIO, MCU_SWCLK, OBC_UART_Tx, OBC_UART_Rx, OBC_RESET, ADCS_SWCLK, ADCS_SWDIO, ADCS_UART_Tx, ADCS_UART_Rx, ADCS_RESET, ADCS_VDD, OBC_VDD]
+    
+  -
+    - Adapter-pcb: [CAN2+, CAN2-,Backshell]
+    - Umbilical-cable-CAN-2: [1,2,s]
+    - OBC-ADCS-pcb: [CAN2+, CAN2-,GND2] 
+  -
+    - Adapter-pcb: [CAN1+, CAN1-,Backshell]
+    - Umbilical-cable-CAN-1: [1,2,s]
+    - OBC-ADCS-pcb: [CAN1+, CAN1-,GND2]    
+   
+  -
+    - Adapter-pcb: [GND_2, ADCS_POWER, GND_3, OBC_POWER]
+    - Power-cable: [1,3,2,4]
+    - Voltage-Regulator: [GND_1, ADCS_Power_Supply, GND_2, OBC_Power_Supply]
+    
+    
+    
+tweak:
+  override:
+    graph:
+      ranksep: '7'

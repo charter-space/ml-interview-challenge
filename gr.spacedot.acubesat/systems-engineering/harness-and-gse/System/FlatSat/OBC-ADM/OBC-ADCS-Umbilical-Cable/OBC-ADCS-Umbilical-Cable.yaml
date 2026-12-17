@@ -1,0 +1,66 @@
+connectors:
+  OBC/ADCS Umbilical OBC connector:
+    type: Datamate L-tek
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8882605?qs=pJg2JoY0MlXUja4vd6J27w%3D%3D&srsltid=AfmBOooDxqb8LFCDqLHIFdz1C5GqJhFeyQ2W6tydx6iL40B5dEF2_Les">M80-8882605</a>'
+    manufacturer: Harwin
+    pincount: 26
+    pinlabels: [ADCS_SWCLK, ADCS_SWDIO, ADCS_ERASE, ADCS_UART_TX, ADCS_UART_RX, GND, x, x, GND, OBC_NRST, x, GND, EPS_3V3_OBC, OBC_SWDIO, OBC_SWCLK, OBC_ERASE, OBC_UART_RX, OBC_UART_TX, GND, x, x, GND, ADCS_RESET, x, GND, EPS_3V3_ADCS]
+    image:
+      src: images/harwin-umbilical-obcadcs.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+
+  OBC/ADCS Umbilical FS connector:
+    type: Datamate L-tek
+    subtype: Receptacle Housing
+    mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-8882605?qs=pJg2JoY0MlXUja4vd6J27w%3D%3D&srsltid=AfmBOooDxqb8LFCDqLHIFdz1C5GqJhFeyQ2W6tydx6iL40B5dEF2_Les">M80-8882605</a>'
+    manufacturer: Harwin
+    pincount: 26
+    pinlabels: [ADCS_VREF, GND, ADCS_UART_TX, ADCS_RESET, ADCS_SWDIO, ADCS_SWCLK, GND, OBC_NRST, OBC_SWDIO, OBC_SWCLK, OBC_UART_TX, GND, OBC_VREF, ADCS_ERASE, GND, ADCS_UART_RX, x, x, x, GND, x, x, x, OBC_UART_RX, GND, OBC_ERASE]
+    image:
+      src: images/harwin-umbilical-obcadcs.png
+    additional_components:
+      -
+        type: Harwin Crimp
+        subtype: Socket (Female)
+        mpn: '<a href="https://eu.mouser.com/ProductDetail/Harwin/M80-0130005?qs=yBEuiSRKJFW0vnylA8yBsA%3D%3D&srsltid=AfmBOoo6AkaSywIrYT-lOnf54bac83XHh-nKBpHE33n_DOLQ0Q4acsFL">M80-0130005</a>'
+        manufacturer: Harwin
+        qty_multiplier: pincount 
+
+cables:
+  OBC/ADCS Umbilical Cable (signal):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 18
+    colors: [OG]
+    length: 12 cm
+    gauge: 28 awg
+    show_wirenumbers: false
+
+  OBC/ADCS Umbilical Cable (power):
+    category: bundle
+    type: PVC Hook-up Wire
+    manufacturer: Alpha Wire
+    wirecount: 2
+    colors: [RD]
+    length: 12 cm
+    gauge: 24 awg
+    show_wirenumbers: false
+    
+    
+connections:
+  -
+    - OBC/ADCS Umbilical OBC connector: [6, 4, 23, 2, 1, 9, 10, 14, 15, 18, 12, 3, 19, 5, 22, 17, 25, 16]
+    - OBC/ADCS Umbilical Cable (signal): [1 - 18]
+    - OBC/ADCS Umbilical FS connector: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 20, 24, 25, 26]
+  -
+    - OBC/ADCS Umbilical OBC connector: [26, 13]
+    - OBC/ADCS Umbilical Cable (power): [1 - 2]
+    - OBC/ADCS Umbilical FS connector: [1, 13]

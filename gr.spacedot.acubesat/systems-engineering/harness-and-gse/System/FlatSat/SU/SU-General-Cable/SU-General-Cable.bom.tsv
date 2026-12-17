@@ -1,0 +1,11 @@
+Id	Description	Qty	Unit	Designators	Manufacturer	MPN
+1	Connector, Datamate L-tek, Receptacle Housing, 12 pins	1		SU General FS OBC Connector	Harwin	M80-8881205
+2	Connector, Harwin Gecko Power, Receptacle Housing, 6 pins	2		SU General FS Power Connector, SU General SU Power Connector (J21)	Harwin	G125-2040696L0
+3	Connector, Molex Micro-Lock Plus, Socket (Female), 3 pins	2		SU General SU CAN1 Connector (J15), SU General SU CAN2 Connector (J16)	Molex	505565-0301
+4	Harwin Crimp, Socket (Female)	12		SU General FS Power Connector, SU General SU Power Connector (J21)	Harwin	G125-0010005
+5	Harwin Crimp, Socket (Female)	12		SU General FS OBC Connector	Harwin	M80-0130005
+6	Molex Crimp, Socket (Female)	6		SU General SU CAN1 Connector (J15), SU General SU CAN2 Connector (J16)	Molex	505431-1200
+7	Wire, PVC Hook-up Wire, 24 AWG, RD	100	cm	SU General Power Cable (main), SU General Power Cable 5V	Alpha Wire	
+8	Wire, PVC Hook-up Wire, 26 AWG, BK	16	cm	SU General CAN Cable	Alpha Wire	
+9	Wire, PVC Hook-up Wire, 26 AWG, BN	16	cm	SU General CAN Cable	Alpha Wire	
+10	Wire, PVC Hook-up Wire, 26 AWG, WH	16	cm	SU General CAN Cable	Alpha Wire	
