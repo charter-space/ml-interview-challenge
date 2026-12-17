@@ -1,0 +1,2744 @@
+# Section-by-section summary of DDJF_AOCS.pdf.
+# All tables, figures and diagrams are transposed to text.
+# Page numbers are the printed page numbers of the PDF.
+source:
+  file: DDJF_AOCS.pdf
+  path: gr.spacedot.acubesat/critical-design-review/DDJF/DDJF_AOCS.pdf
+  pages: 129
+  size_bytes: 39025851
+  summary_date: 2026-09-29
+  scope: full
+  figures_dir: local/extraction_pipeline/figures/DDJF_AOCS
+  figures_index: local/extraction_pipeline/figures/DDJF_AOCS/index.yaml
+  review_flags_open:
+  - 'Figures 28, 30, 32: clipped at the right page edge in the source; remnant of the clipped neighbour
+    pulled in as a possible part'
+  - 'Figure 115: no caption in the source; number inferred from neighbours'
+  method: 'Full text extracted with PyMuPDF. Every figure page rendered and inspected. Every figure snipped
+    to local/extraction_pipeline/figures/DDJF_AOCS in two modes: figNNN.png inclusive (nothing removed, padding trimmed back
+    from neighbours), figNNN_tight.png tight (foreign content trimmed and masked). index.yaml logs every
+    removal, border-ink checks and review flags. Runbook: local/extraction_pipeline/README.md.'
+document:
+  title: AOCS Design Definition & Justification File [DDJF_AOCS]
+  file_id: ASAT_DDJF_AOCS_2021-05-17_v2.0
+  esa_reference: AcubeSAT-ADC-TU-006
+  version: '2.0'
+  date: 2021-05-17
+  project: AcubeSAT, SpaceDot
+  institution: Aristotle University of Thessaloniki
+  programme: ESA Education Office, Fly Your Satellite!
+  disclaimer: 'Students wrote the document. The views are not the official opinion or endorsement of ESA.
+
+    '
+  title_page_images: Two logos in the page header (ESA Education / FYS and AcubeSAT / SpaceDot).
+preamble:
+  pages: 1-10
+  authors:
+    columns:
+    - document_role
+    - project_role
+    - name
+    rows:
+    - - Author
+      - AOCS Coordinator
+      - Georgios Savvidis
+    - - Author
+      - AOCS Coordinator
+      - Romanos Voulgarakis
+    - - Author
+      - AOCS Member
+      - Theodoros Papafotiou
+    - - Author
+      - AOCS Member
+      - Vasileios Moustakas
+    - - Author
+      - AOCS Member
+      - Emmanouil Mylonas
+    - - Author
+      - AOCS Member
+      - Vasiliki Pappa
+    - - Reviewer
+      - AOCS Member
+      - Ioannis Kotsakiachidis
+    - - Copyeditor
+      - Book Captain
+      - Konstantinos Kanavouras
+    - - Copyeditor
+      - System Engineer
+      - Anastasios-Faidon Retselis
+    - - Copyeditor
+      - OBDH Member
+      - Athanasios Theocharis
+  document_information:
+    title: AOCS Design Definition & Justification File [DDJF_AOCS]
+    project: AcubeSAT, SpaceDot
+    institution: Aristotle University of Thessaloniki
+    revision_date: 2021-05-17
+    render_date: 2021-11-05 18:45
+    status: PUBLISHED
+    variant: Web, Public
+    documentation_template_version: vt1.8
+    data_package_template_version: vd1.2-dev
+  changelog:
+  - date: 2021-05-17
+    version: '2.0'
+    status: PUBLISHED
+    details:
+    - Added residual magnetic dipole compensation (6.2.3.4, 6.2.6.3).
+    - Conducted gain tuning (6.3.1).
+    - Updated simulations (6.1).
+    - Updated budgets (4).
+  - date: 2021-02-21
+    version: '1.2'
+    status: PUBLISHED
+    details:
+    - Removed fine sun sensor throughout the document.
+    - Added error metric definition (4.1).
+    - Added MEKF (5.4.4).
+    - Updated inertia matrix (4.2.1).
+    - Added angular velocity approximation using B-dot metrics (3.3).
+    - Updated disturbances (4.2.3).
+    - Updated sensor model (6.2.5).
+    - Added albedo effect (6.2.3.5, 5.4.4.2).
+    - Updated gain tuning (6.3.1).
+    - Updated nominal mode analysis with magnetic actuation (6.4.2.10).
+    - Updated coarse sun sensor (2.2.1.3).
+    - Added sun pointing profile (3.2, 5.6, 6.4.1.3).
+    - Added complete simulations (6.4.3).
+    - Added redundancy clarifications (2.1.1.1).
+    - Updated safe mode dynamics (6.2.4.4).
+    - Updated budgets (4).
+    - Updated simulation and model sampling times and frequencies (6.2.8).
+    - Updated environmental models (6.2.3).
+    - Updated nominal scenarios (6.4.1).
+    - Updated worst-case scenarios (6.4.2).
+  - date: 2020-11-12
+    version: '1.1'
+    status: PUBLISHED
+    details:
+    - Renamed safe to stand-by mode.
+    - Added stand-by mode dynamics analysis (4.6).
+    - Updated inertia matrix.
+    - Updated momentum budget (4.3.2).
+    - Added APE and AKE confidence intervals (4.4).
+    - Added information about detumbling mode angular velocity thresholds.
+    - Added nominal mode analysis with magnetic actuation (6.4.2.10).
+    - Added information about in-orbit patching.
+  - date: 2020-10-04
+    version: '1.0'
+    status: RELEASED
+    details:
+    - Added information regarding technical simulations (broken reference "??").
+    - Added sun sensor details (broken reference "??").
+    - Removed unrequired plots (5.1).
+    - Simulations added (5.7).
+    - Simulations with the new inertia matrix added (6.4).
+  - date: 2020-09-27
+    version: '0.1'
+    status: RELEASED
+    details:
+    - Initial release.
+  license: Creative Commons Attribution 4.0 International
+  table_of_contents:
+    chapters:
+    - 1 Quick Facts Table (p. 11)
+    - 2 Physical Architecture (p. 11)
+    - 3 AOCS mode definitions (p. 21)
+    - 4 AOCS Budgets (p. 30)
+    - 5 AOCS Control and determination algorithms (p. 50)
+    - 6 Simulations (p. 75)
+    - 7 Variables Table (p. 128)
+  abbreviations:
+    page: 8
+    count: 45
+    entries:
+      ADCS: Attitude Determination & Control Subsystem
+      AKE: Absolute Knowledge Error
+      AOCS: Attitude & Orbit Control System
+      APE: Absolute Performance Error
+      CAN: Controller Area Network
+      CAN-FD: Controller Area Network Flexible Data-Rate
+      COMMS: Communications Subsystem
+      CSS: Coarse Sun Sensor
+      DDJF: Design Definition Justification File
+      ECC: Error Correcting Code
+      ECEF: Earth-centered Earth-fixed
+      ECI: Earth-centered Inertial
+      ESA: European Space Agency
+      ESD: Electro-Static Discharge
+      FDIR: Fault Detection Isolation Report
+      FYS: Fly Your Satellite
+      GS: Ground Station
+      HW: Hardware
+      I2C: Inter-Integrated Circuit
+      IC: Integrated Circuit
+      IDE: Integrated Development Environment
+      IGRF: International Geomagnetic Reference Field
+      IO: Input/Output
+      JD: Julian Date
+      LEO: Low Earth Orbit
+      MCU: Microcontroller Unit
+      MEKF: Multiplicative Extended Kalman Filter
+      MEMS: Microelectromechanical Systems
+      MTQ: Magnetorquers
+      NED: local North East Down
+      OBC: On-Board Computer
+      OBDH: On-Board Data Handling
+      PCB: Printed Circuit Board
+      PD: Proportional Derivative
+      RPM: Rounds Per Minute
+      RT: Radiation-Tolerant
+      RTC: Real-Time Clock
+      RW: Reaction Wheel
+      SGP4: Simplified General Perturbations Model 4
+      SPI: Serial Peripheral Interface
+      SSO: Sun Synchronous Orbit
+      SVD: Singular Value Decomposition
+      SW: Software
+      TC: Telecommand
+      TLE: Two-Line Element
+      TMTC: Telemetry & Telecommand
+      TT&C: Telemetry, Tracking & Command
+      UART: Universal Asynchronous Receiver/Transmitter
+  introduction:
+    page: 9
+    summary: 'The DDJF describes all attitude control aspects of AcubeSAT. The payload takes photographs
+      and needs a directional patch antenna (see DDJF_PL and DDJF_TTC). The AOCS must achieve nadir pointing
+      in nominal operations with active determination and control. The document follows ESA guidelines
+      and stays open for updates through the FYS phases.
+
+      '
+  reference_documents:
+    page: 10
+    entries:
+    - '[1] AcubeSAT Team. Payload DDJF. ASAT_DDJF_PL v2.0, 2021-05-17.'
+    - '[2] AcubeSAT Team. TTC DDJF. ASAT_DDJF_TTC v2.0, 2021-05-17.'
+    - '[3] AcubeSAT Team. OBDH DDJF. ASAT_DDJF_OBDH v1.2, 2021-02-13.'
+    - '[4] AcubeSAT Team. OBSW DDJF. ASAT_DDJF_OBSW v1.2, 2021-01-22.'
+    - '[5] ECSS-E-ST-60-10C Control performance, 2008-11-15.'
+    - '[6] Vallado. Fundamentals of Astrodynamics and Applications, 4th ed. Microcosm 2013.'
+    - '[7] Jia et al. Eclipse Prediction Algorithms for Low-Earth-Orbiting Satellites. IEEE TAES 2017.'
+    - '[8] Compston. International Geomagnetic Reference Field (IGRF). MATLAB Central File Exchange, 2020.'
+    - '[9] Forbes and Damaren. Geometric Approach to Spacecraft Attitude Control Using Magnetic and Mechanical
+      Actuation. JGCD 33, 2010.'
+    - '[10] Markley and Crassidis. Fundamentals of Spacecraft Attitude Determination and Control. 2014.'
+    - '[11] Tsui. Fundamentals of Global Positioning System Receivers. 2001.'
+    - '[12] Wertz and Larson. Space Mission Analysis and Design. Microcosm 1999.'
+    - '[13] Rawashdeh. CubeSat Aerodynamic Stability at ISS Altitude and Inclination. 2012.'
+    - '[14] MATLAB Earth Albedo Toolbox.'
+    - '[15] Total Ozone Mapping Spectrometer-Earth Probe.'
+    - '[16] Regoli et al. Investigation of a low-cost magneto-inductive magnetometer for space science
+      applications. GI 7, 2018.'
+    - '[17] Carrara and Kuga. Current and Speed Control Operating Modes of a Reaction Wheel. AMM 706,
+      2015.'
+sections:
+- id: '1'
+  title: Quick Facts Table
+  pages: '11'
+  content: The heading exists. The section has no content.
+- id: '2'
+  title: Physical Architecture
+  pages: 11-21
+  subsections:
+  - id: '2.1'
+    title: Hardware
+    pages: 11-15
+    summary: Six sensors, two actuator types, one MCU board.
+    components:
+    - id: 2.1.1.1
+      name: Magnetometers
+      page: 11
+      summary: 'Two 3-axis magnetometers. The PNI RM3100 is the precision sensor with three coil sensors
+        (Sen XY, Sen Z) driven by a MagI2C controller IC. The second unit is the ISIS magnetometer on
+        the iMTQ board, accuracy better than 3 uT. The RM3100 runs continuously. The ISIS unit runs periodically
+        to verify the RM3100 (warm redundancy).
+
+        '
+      table:
+        name: Table II RM3100 key parameters
+        rows:
+          Noise: 15 nT
+          Sensitivity: 13 nT
+          Dimensions: Sen XY 6.0 x 2.1 x 2.2 mm; Sen Z 3.0 x 3.0 x 5.75 mm; MagI2C 4.0 x 4.0 x 0.75 mm
+          Sampling rate: 300 Hz
+          Power: 2.2 mW
+      requirements_closeout:
+      - id: ADCS-FUN-210
+        text: All magnetometers shall have noise with standard deviation less than 20 uT.
+    - id: 2.1.1.2
+      name: Gyroscope
+      page: 12
+      summary: Analog Devices ADXRS453 three-axis MEMS gyroscope. Sole gyro unit.
+      table:
+        name: Table III ADXRS453 key parameters
+        rows:
+          Angular random walk: 0.015 to 0.023 deg/s/sqrt(Hz)
+          Bias instability: 16 deg/h
+          Nominal sensitivity: 80 LSB/deg/s
+          Dimensions: 10.3 x 10.4 x 3.5 mm
+          Vibration rejection: 0.01 deg/s/g
+          Sampling rate: 485 Hz
+          Power: 42 mW
+      requirements_closeout:
+      - id: ADCS-FUN-230
+        text: All gyroscopes shall have rate noise density less than 1 deg/sec/sqrt(Hz).
+      - id: ADCS-FUN-240
+        text: All gyroscopes shall have bias instability less than 60 deg/hr.
+    - id: 2.1.1.3
+      name: Sun sensors
+      pages: 12-13
+      summary: 'Coarse sun sensors integrated on the EnduroSat solar panels. One extra coarse sun sensor,
+        ams AG TSL2540, is added (see 2.2.1.3). EnduroSat provided no further data on its sensors.
+
+        '
+      table:
+        name: Table IV TSL2540 key parameters
+        rows:
+          Field of view (2 sigma): +/-60 deg
+          Dimensions: 2 x 2 x 2 mm
+          Supply voltage: 1.8 V
+          Power: 0.3 mW
+      requirements_closeout:
+      - id: ADCS-FUN-220
+        text: All fine sun sensors shall have accuracy better than 5 deg.
+    - id: 2.1.1.4
+      name: Temperature sensor
+      page: 13
+      summary: Two Microchip MCP9808 sensors.
+      table:
+        name: Table V MCP9808 key parameters
+        rows:
+          Sensing temperature: -40 C to +125 C
+          Resolution: 0.25 C typical
+          Precision: 0.0625 C typical
+          Dimensions: 21 x 13 x 2 mm
+          Operating voltage range: 2.7 V to 5.5 V
+          Operating current: 200 uA
+    - id: 2.1.2.1
+      name: Magnetorquers
+      page: 13
+      summary: 'ISIS iMTQ board with three magnetorquers, one per body axis: two rods and one air-core
+        coil. Connected to the ADCS/OBC board. Controlled by the AOCS MCU.
+
+        '
+      table:
+        name: Table VI iMTQ key parameters
+        rows:
+          Maximum magnetic dipole: 0.2 Am2
+          Mass: 196 g
+          Dimensions: 95.9 x 90.1 x 17 mm
+          Power: 175 mW idle, 1.2 W max
+    - id: 2.1.2.2
+      name: Reaction wheel
+      pages: 13-14
+      summary: Hyperion Technologies RW210.
+      table:
+        name: Table VII RW210 key parameters
+        rows:
+          Power: below 800 mW peak
+          Maximum torque: 0.1 mNm
+          Dimensions: 25 x 25 x 15 mm
+          Momentum storage: 1.5, 3.0 or 6.0 mNms
+    - id: 2.1.3.1
+      name: CAN transceiver
+      page: 14
+      summary: 'Texas Instruments TCAN337G. Shifts CAN bus voltages. Compliant with the SatNOGS COMMS
+        board CAN-FD requirement. The CAN bus carries parameters, events, commands, science and logging
+        data, TT&C packets and synchronisation heartbeats. Details in ASAT_DDJF_OBDH.
+
+        '
+      table:
+        name: Table VIII TCAN337G key parameters
+        rows:
+          Protocol: up to CAN-FD
+          Data rate: up to 5 Mbps
+          Protection features: ESD protection; over- and undervoltage protection; babbling idiot protection
+            via timeouts; fault output pin
+    - id: 2.1.3.2
+      name: MCU
+      pages: 14-15
+      summary: 'Microchip SAMV71Q21RT radiation-tolerant MCU on the ADCS/OBC board. One of few commercially
+        available RT parts with a modern ARM Cortex-M core as of 2020. A non-RT drop-in compatible part
+        exists. The ADCS/OBC board follows PC/104. Both subsystems share one board, one per side.
+
+        '
+      table:
+        name: Table IX SAMV71Q21RT key parameters
+        rows:
+          Power supply: 3.0 V to 3.6 V
+          Maximum operating frequency: 300 MHz
+          Architecture: ARM Cortex-M7
+          Memory size: 2048 KiB embedded flash; 384 KiB embedded SRAM
+      features:
+      - Dedicated low power modes
+      - Integrated RTC
+      - Internal temperature sensor
+      - Interfaces I2C, SPI, CAN-FD, UART
+      - ECC in embedded flash
+      - Two independent internal watchdogs; no external watchdog because of radiation tolerance
+      - Full debugging support
+      - Development board ATSAMV71-XULT, IDE and configuration tools
+      figures:
+      - number: 1
+        page: 16
+        caption: View of an ADCS/OBC board EM iteration
+        description: '3D render of a green PCB. PC/104 stack-through connector along one edge. One large
+          square MCU package near the centre. One smaller square IC. A crystal. Several small ICs and
+          passives. A red push button near one corner. Three mounting holes with yellow rings.
+
+          '
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig001.png
+  - id: '2.2'
+    title: Positions and Orientation
+    pages: 16-19
+    summary: All placements refer to the satellite body frame.
+    figures:
+    - number: 2
+      page: 16
+      caption: Satellite body reference frame
+      description: 'Line drawing of a tall rectangular box. Z_BODY arrow up from the top face. Y_BODY
+        arrow to the right. X+_BODY arrow toward the viewer out of the face that carries the patch antenna.
+        The patch antenna is a rectangle on that face with a dashed leader labelled "Patch Antenna".
+
+        '
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig002.png
+    - number: 3
+      page: 17
+      caption: View of ADCS/OBC board and Magnetorquers Board in AcubeSAT
+      description: 'Render of the internal PCB stack. The round deployable antenna board with rod antennas
+        sits on top. Label "Magnetorquers Board" points at a board near the top of the stack. Label "ADCS/OBC
+        Board" points at the board directly below it. An orange component is visible on the ADCS/OBC board.
+
+        '
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig003.png
+    - number: 4
+      page: 17
+      caption: View of Reaction Wheel position in AcubeSAT
+      description: 'Render of the payload container, a grey box with a flanged top plate. A rectangle
+        outline on the top plate is labelled "RW position".
+
+        '
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig004.png
+    - number: 5
+      page: 18
+      caption: View of AcubeSAT
+      description: 'Exploded view. Top to bottom: top frame, PCB stack, payload container, bottom PCBs,
+        bottom frame. Four side panels spread out around the stack.
+
+        '
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig005.png
+    - number: 6
+      page: 19
+      caption: View of 6th CSS position in AcubeSAT
+      description: 'Render of the satellite top. Round antenna deployment board with rods deployed. A
+        vertical bracket and board above it. A square outline labelled "6th CSS position" marks the photodiode
+        under the folded antenna.
+
+        '
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig006.png
+    placements:
+    - item: RM3100 magnetometer
+      placement: On the ADCS/OBC PCB. Coil sensors X, Y, Z aligned to body axes.
+    - item: ISIS magnetometer
+      placement: On the magnetorquer board. Follows its placement and orientation.
+    - item: Gyroscope
+      placement: On the ADCS/OBC PCB. Axes aligned to body axes.
+    - item: Coarse sun sensor
+      placement: 'Photodiodes on each solar panel. Panels cover 5 of 6 faces. One photodiode is added
+        on the +Z face under the folded deployable antenna to complete the sun vector.
+
+        '
+    - item: Temperature sensors
+      placement: On the ADCS/OBC PCB, perpendicular to the X,Y body plane. Axes aligned to body axes.
+    - item: Magnetorquers
+      placement: iMTQ board integrated below the ADCS/OBC board. Axes aligned to body axes.
+    - item: Reaction wheel
+      placement: 'On top of the payload container. Rotation axis stated as perpendicular to the body Z
+        axis on p. 19. Sections 5.6 and 6.2.6.6 place the wheel on the Z axis.
+
+        '
+  - id: '2.3'
+    title: Key interfaces
+    page: 20
+    physical: 'AOCS communicates with the spacecraft over the PC/104 CAN bus per ASAT_DDJF_OBDH. The iMTQ
+      board connects via PC/104. The reaction wheel and the sun sensor connect through dedicated connectors
+      on the AOCS PCB. Other components sit on the PCB.
+
+      '
+    data: 'The AOCS MCU controls all data inputs and outputs. The interface table reference is broken
+      ("??"). AOCS can send parameters, events and functions to any subsystem over CAN. It can send TMTC
+      directly to COMMS. If the OBC fails, AOCS can take over system-level FDIR. Software can be updated
+      in orbit by TC with a dual-partition architecture (old and new copies kept). Everything except the
+      bootloader is updatable. Details in ASAT_DDJF_OBSW.
+
+      '
+  - id: '2.4'
+    title: Justification for the chosen design
+    pages: 20-21
+    points:
+    - Goal is a low-cost, robust, reliable AOCS with low power, small size and high accuracy.
+    - Magnetometer chosen so the satellite can detumble autonomously without ground support.
+    - Second magnetometer added for redundancy.
+    - Sun sensor plus magnetometer give unambiguous orientation. Sun sensor used only in nominal mode.
+    - MEMS gyroscope gives accurate angular velocity in nominal mode.
+    - Magnetorquers alone in detumbling mode.
+    - Magnetorquer torque is perpendicular to the field, so one degree of freedom is lost. A reaction
+      wheel on the body Z axis compensates.
+    - Separate MCU from OBDH gives simpler data distribution, more memory, more processing power and redundancy.
+    - The iMTQ internal MCU is not used for control because it lacks a software interface. It only maps
+      commanded torque to the coils.
+    - The AOCS MCU has its own independent internal watchdog.
+- id: '3'
+  title: AOCS mode definitions
+  pages: 21-30
+  modes_table:
+    name: Table X AOCS modes and system-level modes
+    rows:
+    - aocs_mode: Stand-by mode
+      system_modes: Commissioning / Safe
+    - aocs_mode: Detumbling mode
+      system_modes: Commissioning / Safe / Nominal / Science
+    - aocs_mode: Nominal mode
+      system_modes: Nominal
+  mode_diagram:
+    figure: 7
+    page: 22
+    caption: Mode diagram of AOCS
+    regions:
+    - Stand-by Mode (orange, upper left)
+    - Detumbling Mode (blue, lower left)
+    - Nominal Mode (green, right)
+    nodes_and_edges:
+    - Stand-by Mode box feeds two decision diamonds "Detumbling Command?" and "Angular Rate > 2.721 rad/s".
+    - Both Yes outputs enter an OR gate. OR No returns to Stand-by Mode. OR Yes goes to "Detumbling Checks?".
+    - '"Detumbling Checks?" Fault returns to Stand-by Mode. Correct enters Detumbling Mode.'
+    - Detumbling Mode box feeds "Detumbling Checks / Safe command?". Fault goes to Stand-by Mode. Correct
+      goes to "Angular Rate < 0.035 rad/s".
+    - '"Angular Rate < 0.035 rad/s" No returns to Detumbling Mode. Yes goes to "Initial state estimation".'
+    - '"Initial state estimation" Not done loops. Done goes to "OBDH Command?".'
+    - '"OBDH Command?" Yes goes to N-01. No goes to a lower "Nominal Checks?".'
+    - Lower "Nominal Checks?" Correct goes to N-01. RW Fault goes to N-02. Fault returns to Detumbling
+      Mode.
+    - Nominal Mode region holds circles N-01 and N-02.
+    - Upper "Nominal Checks?" Correct feeds an AND gate together with the No branch of "Angular Rate >
+      0.087 rad/s". The AND output returns to N-01.
+    - A second AND gate combines RW Fault with the check result and returns to N-02.
+    - '"Angular Rate > 0.087 rad/s" Yes leads to a second "Detumbling Checks?" diamond between the regions.
+      Correct goes to Detumbling Mode. Fault goes to Stand-by Mode.'
+    - Upper "Nominal Checks?" Fault also goes to that second "Detumbling Checks?" diamond.
+    requirements_closeout:
+    - id: ADCS-FUN-060
+      text: During Nominal mode, ADCS shall initiate subsystem Detumbling mode and maintain the spacecraft
+        attitude after receiving an OBC trigger.
+  subsections:
+  - id: '3.1'
+    title: Mode descriptions
+    pages: 22-24
+    modes:
+    - name: Stand-by mode
+      purpose: Stable fallback state for failure or when AOCS must be disabled. Sensors can be enabled
+        by command. No actuation. No determination.
+    - name: Detumbling mode
+      purpose: 'Autonomously dissipate and control angular velocity with a B-dot controller fed directly
+        by the RM3100. The iMTQ magnetometer is the backup. Actuation by magnetorquers only. No SGP4 propagation.
+
+        '
+      control_cycle_figure:
+        number: 8
+        page: 23
+        caption: Detumbling mode control cycle
+        description: 'One-second timeline in three bands. Calculations 100 ms, empty. Measurements 200
+          ms with three Magnetometer blocks, each max 3.33 ms. Control 700 ms with Bdot Controller 0.1
+          ms followed by Magnetorquers.
+
+          '
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig008.png
+    - name: Nominal mode
+      purpose: 'Nadir pointing for reliable S-band transmission to the ground station. Attitude from magnetometer,
+        sun sensors and gyroscope. Control by magnetorquers and reaction wheel.
+
+        '
+      control_cycle_figure:
+        number: 9
+        page: 23
+        caption: Nominal mode control cycle
+        description: 'Calculations 100 ms: SGP4 0.3 ms; EKF Predict 3.6 ms; Sun Position 0.05 ms; Eclipse
+          below 0.01 ms; IGRF 3.3 ms. Determination 200 ms: Sun Sensor max 20 ms; Gyroscope max 2.06 ms;
+          Magnetometer max 3.33 ms; EKF Correct 12.3 ms; EKF Predict 3.6 ms in a loop marked "10 Hz for
+          i=1:2". Control 700 ms: PD Controller max 2.7 ms; EKF Predict 3.6 ms in a loop "10 Hz for i=1:6";
+          outputs to Magnetorquers and Reaction Wheel.
+
+          '
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig009.png
+    requirements_closeout:
+    - id: ADCS-FUN-120
+      text: The ADCS shall receive measurements from the subsystem sensors at any ADCS mode autonomously,
+        without ground contact.
+  - id: '3.2'
+    title: Attitude Profiles
+    pages: 24-25
+    table:
+      name: Table XI AOCS mode and attitude profile
+      rows:
+        Stand-by mode: S-01
+        Nominal mode: N-01 / N-02
+        Detumbling mode: D-01
+    profiles:
+    - id: S-01
+      description: Default stand-by profile. Sensor measurements by command. No actuation.
+    - id: N-01
+      description: 'Default nominal profile. Determination from high-precision magnetometer, sun sensor
+        and gyroscope. SGP4 initialised frequently by TLE. Actuation with magnetorquers and reaction wheel.
+        PD controller with 2 constant gains.
+
+        '
+    - id: N-02
+      description: 'Optional nominal profile for reaction wheel failure. Same determination and propagation
+        as N-01. Magnetorquers only. PD with 2 constant gains.
+
+        '
+    - id: D-01
+      description: 'Default detumbling profile. No determination. High-precision magnetometer only, ISIS
+        unit as alternative. Magnetorquers with B-dot controller fed directly by magnetometer data.
+
+        '
+    - id: Sun pointing
+      description: 'Optional nominal profile for orbits where the power budget fails the mission requirements.
+        Same determination and propagation as N-01. A sun-pointing PD splits commanded torque between
+        both actuators.
+
+        '
+    note: Profiles can be swapped and held by TC or OBDH command.
+    requirements_closeout:
+    - id: ADCS-FUN-095
+      text: The ADCS shall switch between any attitude profile by trigger, timer or TC.
+    - id: ADCS-FUN-100
+      text: The ADCS shall maintain a specific attitude profile for a given amount of time if requested
+        by TC.
+  - id: '3.3'
+    title: Triggers
+    pages: 25-29
+    summary: AOCS switches modes after an OBC command or based on system-level state.
+    requirements_closeout:
+    - id: ADCS-FUN-085
+      text: The ADCS shall switch between any ADCS mode by trigger, timer or TC.
+    - id: ADCS-FUN-090
+      text: The ADCS shall maintain a specific ADCS mode for a given amount of time if requested by TC.
+    - id: ADCS-FUN-070
+      text: Switch from Detumbling to Nominal on an angular velocity threshold of 0.035 rad/s on X, Y
+        and Z.
+    - id: ADCS-FUN-080
+      text: Switch from Nominal to Detumbling on an angular velocity threshold of 0.087 rad/s on X, Y
+        and Z.
+    - id: ADCS-FUN-190
+      text: Switch from Safe mode to Detumbling when angular velocity magnitude surpasses 2.72 rad/s.
+        Subsystem safe mode equals stand-by mode.
+    transitions:
+    - from: Detumbling
+      to: Nominal
+      condition: B-dot approximated rate below 0.035 rad/s on each body axis and all diagnostic checks
+        pass.
+    - from: Nominal
+      to: Detumbling
+      condition: Rate above 0.087 rad/s on any body axis.
+    - from: Detumbling
+      to: Stand-by
+      condition: Diagnostic checks fail, or OBDH command.
+    - from: Nominal
+      to: Stand-by
+      condition: Diagnostic checks fail, or OBDH command.
+    - from: Stand-by
+      to: Detumbling
+      condition: OBC command, or rate magnitude above 2.72 rad/s with no detumbling fault detected.
+    angular_velocity_approximation:
+      equations:
+      - 'Eq. 1: b x omega = bdot, so skew(b) . omega = bdot'
+      - 'Eq. 2: omega = skew(b)^-1 . bdot (skew(b) is near singular, MATLAB cannot invert)'
+      - 'Eq. 3: omega = skew(b) . (-bdot) / (b^T b)'
+      check_algorithm: 'The approximated rate is checked on all axes each timestep. When the threshold
+        holds for a set number of continuous timesteps, with a set number of allowed exceptions, the algorithm
+        signals nominal mode.
+
+        '
+      figures:
+      - number: 10
+        page: 28
+        caption: Angular velocity during AOCS Detumbling Mode
+        description: 'Three panels of true angular velocity, time 0 to 2.5e4 s, each with a zoom inset
+          near 1e4 s. X: oscillates +/-0.7 rad/s at start, envelope decays to near zero by about 3000
+          s; inset (0.96e4 to 1.04e4 s) shows +0.01 to -0.05 rad/s. Y: oscillates +/-0.7 at start, then
+          slow drift from about 0.3 to 0 by 1e4 s; inset (1.0e4 to 1.12e4 s) shows -0.1 to +0.05. Z: starts
+          at 0.6 rad/s, decays to zero by about 2500 s, then oscillates +/-0.05 after 1e4 s; inset shows
+          +/-0.04.
+
+          '
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig010.png
+        panel_files:
+          a: local/extraction_pipeline/figures/DDJF_AOCS/fig010_a.png
+          b: local/extraction_pipeline/figures/DDJF_AOCS/fig010_b.png
+          c: local/extraction_pipeline/figures/DDJF_AOCS/fig010_c.png
+      - number: 11
+        page: 29
+        caption: Angular velocity approximation during AOCS Detumbling Mode
+        description: 'Same layout, B-dot approximation, noisy. X: +/-0.7 initial envelope decays; inset
+          (0.98e4 to 1.16e4 s) noise +/-0.04. Y: +/-1 initial, decays; inset -0.06 to +0.02. Z: 0.8 to
+          -0.4 initially, decays; inset noise +/-0.03.
+
+          '
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig011.png
+        panel_files:
+          a: local/extraction_pipeline/figures/DDJF_AOCS/fig011_a.png
+          b: local/extraction_pipeline/figures/DDJF_AOCS/fig011_b.png
+          c: local/extraction_pipeline/figures/DDJF_AOCS/fig011_c.png
+      conclusion: 'The approximation is poor at high rates but accurate below 0.1 rad/s. The transition
+        to nominal mode fires at the correct time, defined as when the true rate on each axis is below
+        0.035 rad/s.
+
+        '
+  - id: '3.4'
+    title: AOCS mode sequence
+    pages: 29-30
+    sequence:
+    - spacecraft_mode: Commissioning
+      aocs: Starts in stand-by. Switches to detumbling on OBC command.
+    - spacecraft_mode: Nominal
+      aocs: Starts in detumbling. Switches to nominal on the trigger. Switches back on the reverse trigger.
+    - spacecraft_mode: Science
+      aocs: Detumbling mode.
+    - spacecraft_mode: Safe
+      aocs: Starts in detumbling. Can switch to stand-by or nominal on OBDH command.
+- id: '4'
+  title: AOCS Budgets
+  pages: 30-49
+  subsections:
+  - id: '4.1'
+    title: Error metric definition
+    page: 30
+    content: 'Metric is the median of the absolute raw error vector. 95% confidence intervals by bootstrap,
+      repeated 10 times, basic percentile method.
+
+      '
+  - id: '4.2'
+    title: Brief spacecraft geometry and orbit characteristics
+    pages: 30-31
+    geometry:
+      principal_moments_kgm2: '[0.04127073921, 0.041018997570, 0.00690030456]'
+      principal_axes_rows:
+        Xp: '[-1, 0.01, -0.04]'
+        Yp: '[0.01, 1, 0.00]'
+        Zp: '[-0.04, 0.00, 1.00]'
+      inertia_matrix_kgm2: '[[0.0412, 0.0000, 0.0014], [0.0000, 0.0410, 0.0000], [0.0014, 0.0000, 0.0070]]'
+      inertia_formula: I = P Ip P^T (Eq. 5)
+      centre_of_mass_m: '[0.00415, 0.00116, 0.0016]'
+      residual_magnetic_dipole_Am2_per_axis: 0.05
+    orbit:
+      altitude_km: 500
+      earth_mass_kg: 5.972e24
+      G: 6.67428e-11
+      equations:
+      - 'Eq. 6: omega_o = sqrt(G M / Rs^3)'
+      - 'Eq. 7: v_s = sqrt(G M / Rs)'
+      - 'Eq. 8: T_o = 2 pi / omega_o'
+    disturbances:
+    - Gravitational torque
+    - Residual magnetic dipole moment
+    - Aerodynamic drag
+    - Solar pressure
+    note: Disturbance modelling is in 6.2.3.
+  - id: '4.3'
+    title: Actuator sizing budgets
+    pages: 31-41
+    parts:
+    - id: 4.3.1.1
+      title: Torque budget, detumbling mode
+      pages: 31-34
+      method: 'Eq. 9 Tm = m x b. The dipole is commanded, not the torque. The maximum dipole is reduced
+        step by step to find where control is lost. Initial rates [pi/2, pi/2, pi/8] rad/s. Duration 8
+        orbits. SSO orbit TLE.
+
+        '
+      figures_common_layout: 'Each of Figures 12 to 15 has (a) angular velocities omega1 (axis -2 to 3),
+        omega2 (0 to 2), omega3 (-0.4 to 0.6) over 0 to 4.5e4 s; (b) velocity magnitude from 2.25 rad/s
+        down to 0; (c) magnetic dipole x, y, z clamped at +/-mmax.
+
+        '
+      cases:
+      - figure: 12
+        page: 32
+        mmax_Am2: 0.16
+        magnitude_zero_at_s: about 1.8e4
+        dipole: Bang-bang at +/-0.16 until 1.5e4 s, then small noise.
+      - figure: 13
+        page: 33
+        mmax_Am2: 0.12
+        magnitude_zero_at_s: about 2.1e4
+        dipole: Saturated until 2e4 s.
+      - figure: 14
+        page: 33
+        mmax_Am2: 0.1
+        magnitude_zero_at_s: about 2.6e4
+        dipole: Saturated until 2.5e4 s.
+      - figure: 15
+        page: 34
+        mmax_Am2: 0.08
+        magnitude_zero_at_s: about 3.2e4
+        dipole: Saturated until 3e4 s.
+      common_trend: 'omega1 and omega3 oscillate and decay within about 1e4 s. omega2 decays slowly and
+        almost linearly from about 1.5 rad/s to 0.
+
+        '
+      conclusion: Above 0.08 Am2 the satellite detumbles within 8 orbits. Below 0.08 Am2 it needs more
+        than 8 orbits.
+    - id: 4.3.1.2
+      title: Torque budget, nominal mode
+      pages: 34-37
+      method: 'Determination included. Actuators idle for 0.3 s per cycle. Constant parameters Jw = 1.9e-6
+        kgm2 and Omega_max = 15000 rpm. PD torque Eq. 10 Td = -sign(n) Kp e - Kd omega. Target: orbit-to-body
+        quaternion equals identity. Simulations run 1 orbit.
+
+        '
+      reaction_wheel_torque_sweep:
+        plots: Quaternion q1 to q4 and omega1 to omega3 versus time 0 to 6000 s.
+        cases:
+        - figures:
+          - 16
+          - 17
+          page: 35
+          Trw_Nm: 1.0e-05
+          quaternion: q1 near 1. Dips to 0 between 2200 and 3300 s, then recovers to 1.
+          velocities: omega1 up to 0.015 rad/s at 3000 s. omega2 +/-0.01. omega3 +/-0.02.
+        - figures:
+          - 18
+          - 19
+          page: 35
+          Trw_Nm: 5.0e-06
+          quaternion: q1 near 1. Dips to 0 between 2200 and 3000 s. Recovers.
+          velocities: omega1 -0.01 to 0.005. omega2 up to 0.015. omega3 +/-0.02.
+        - figures:
+          - 20
+          - 21
+          page: 36
+          Trw_Nm: 4.0e-06
+          quaternion: q1 wanders between 0 and 1 for the whole orbit. q2, q3, q4 swing +/-1.
+          velocities: omega1, omega2 +/-0.02 throughout. omega3 diverges to -0.1 rad/s at the end.
+        conclusion: Below 5e-6 Nm maximum wheel torque AcubeSAT cannot be controlled.
+      magnetic_dipole_sweep:
+        note: Trw reset to 1e-4 Nm. Torque is limited by magnetorquer saturation.
+        cases:
+        - figures:
+          - 22
+          - 23
+          page: 36
+          Mmax_Am2: 0.16
+          quaternion: q1 near 1 with dips to 0 at 2000 to 3000 s. Settles.
+          velocities: omega1 +/-5e-3. omega2 up to 0.01. omega3 +/-0.02 with a -0.02 excursion at 2200
+            to 3000 s.
+        - figures:
+          - 24
+          - 25
+          page: 37
+          Mmax_Am2: 0.14
+          quaternion: q1 near 1 with dips at 2000 to 3000 s. Settles near 0.9.
+          velocities: omega1 +/-5e-3. omega2 up to 0.01. omega3 +/-0.02.
+        - figures:
+          - 26
+          - 27
+          page: 37
+          Mmax_Am2: 0.12
+          quaternion: q1 oscillates between 0 and 1 after 2000 s and does not settle. q2, q3, q4 oscillate.
+          velocities: omega1, omega2 growing oscillations +/-0.01 after 3500 s. omega3 spikes to -0.03.
+        conclusion: Below 0.14 Am2 maximum dipole the state cannot be controlled.
+    - id: 4.3.2
+      title: Momentum budget
+      pages: 37-41
+      equations:
+      - 'Eq. 11: H = I omega + h'
+      - 'Eq. 12: h = Jw Omega_rw'
+      method: 'Trw = 1e-4 Nm, dipole 0.2 Am2. Desaturation starts at a limit 5000 rpm below the maximum
+        wheel speed. Two sweeps, 2 orbits each.
+
+        '
+      jw_sweep:
+        note: 'Text says Jw = 1.9e-6, then 9.5e-6 and 9.5e-7 kgm2. Figures show 1.9e-6, 9.5e-7 and 3.8e-7.
+          Omega_max held at 15000 rpm. Figures 29, 31 and 33 are referenced but cut off at the right page
+          edge and not visible. Visible plots cover 0 to about 3000 s.
+
+          '
+        cases:
+        - figure: 28
+          page: 38
+          Jw_kgm2: 1.9e-06
+          rw_speed_trend: Noise +/-500 rpm until 2000 s. Rise to 1800 rpm at 2200 s. Fall to -4500 rpm
+            by 3000 s. Axis -5000 to 2000.
+        - figure: 30
+          page: 39
+          Jw_kgm2: 9.5e-07
+          rw_speed_trend: Noise +/-500 until 1800 s. Rise to 2700 at 2200 s. Dip to -1300 at 2600 s. Rise
+            past 4000 at 3000 s. Axis -6000 to 8000.
+        - figure: 32
+          page: 39
+          Jw_kgm2: 3.8e-07
+          rw_speed_trend: Noise +/-5000 until 1800 s. Rise to 1.2e4 rpm at 2200 s. Fall to -1.3e4 by 3000
+            s. Axis -2e4 to 2.5e4.
+        conclusion: Below 5e-7 kgm2 axial inertia pointing cannot be achieved.
+        note_desaturation: For the Jw = 1.9e-7 case the desaturation limit was cut to 5000 rpm. Nominal
+          limit for 1.9e-6 is 10000 rpm.
+      omega_max_sweep:
+        note: Jw fixed at 1.9e-6 kgm2. Figures 34, 36, 38, 40 show quaternions (0 to about 3500 s visible).
+          Figures 35, 37, 39, 41 are cut off.
+        cases:
+        - figure: 34
+          page: 40
+          omega_max_rpm: 13000
+          quaternion_trend: q1 = 1 until 2100 s. Dips to 0.3, then oscillates 0.2 to 0.8. q2, q3, q4 swing
+            +/-1 after 2200 s.
+        - figure: 36
+          page: 40
+          omega_max_rpm: 11000
+          quaternion_trend: Same pattern as 13000 rpm.
+        - figure: 38
+          page: 41
+          omega_max_rpm: 9000
+          quaternion_trend: q1 = 1 until 2100 s. Faster oscillation 0 to 1 afterwards.
+        - figure: 40
+          page: 41
+          omega_max_rpm: 7000
+          quaternion_trend: q1 dips to 0 at 2200 s. Recovers to 0.7. Oscillates. q2 to q4 large swings.
+        conclusion: Below 9000 rpm maximum wheel speed pointing cannot be achieved.
+  - id: '4.4'
+    title: Pointing budget
+    pages: 41-45
+    error_types:
+    - Absolute Knowledge Error
+    - Absolute Performance Error
+    - Mean Knowledge Error
+    - Mean Performance Error
+    - Relative Knowledge Error
+    - Relative Performance Error
+    - Drift Performance Error
+    standard: ECSS-E-ST-60-10C
+    method: Total AOCS simulation with determination. Errors in Euler angles, degrees. SSO orbit.
+    absolute_knowledge_error:
+      definition: Instantaneous knowledge error e_k(t).
+      ci_table:
+        columns:
+        - case
+        - Z
+        - Y
+        - X
+        rows:
+        - - Inside eclipse
+          - '[16.4829, 18.0426]'
+          - '[15.5208, 16.0531]'
+          - '[23.7797, 24.7498]'
+        - - Outside of eclipse
+          - '[0.1968, 0.2027]'
+          - '[0.1036, 0.1066]'
+          - '[0.2197, 0.2256]'
+        - - Total
+          - '[0.3864, 0.3918]'
+          - '[0.2815, 0.2863]'
+          - '[0.4426, 0.4500]'
+      figure:
+        number: 42
+        page: 42
+        caption: Absolute Knowledge Error in SSO Orbit
+        description: 'Six panels, 0 to 18000 s. X, Y, Z angle errors near 0 with bursts to +/-200 deg
+          at 3500 to 4500 s, 9000 to 10000 s and 14500 to 16000 s. omega1 to omega3 errors are noise within
+          +/-0.1 rad/s.
+
+          '
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig042.png
+    absolute_performance_error:
+      definition: Instantaneous performance error e_p(t).
+      ci_table:
+        columns:
+        - case
+        - Z
+        - Y
+        - X
+        rows:
+        - - Eclipse included
+          - '[15.1481, 15.4128]'
+          - '[14.032, 14.3829]'
+          - '[32.5623, 32.8199]'
+        - - Eclipse not included
+          - '[6.6304, 6.8898]'
+          - '[8.2781, 8.4576]'
+          - '[19.8042, 20.0075]'
+        - - Eclipse and following 500 s excluded
+          - '[6.3973, 6.5678]'
+          - '[7.8937, 8.0880]'
+          - '[19.1527, 19.4465]'
+      figure:
+        number: 43
+        page: 43
+        caption: Absolute Performance Error in SSO Orbit
+        description: 'Z error +/-200 deg with wrap-around spikes at 3500 to 5000 s, 8500 to 9500 s, 14500
+          to 16000 s. Y +/-100 deg swings. X +/-200 deg in the same windows.
+
+          '
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig043.png
+    mean_knowledge_error:
+      definition: Eq. 13 MKE(dt) = (1/dt) integral of e_k(t) dt, consecutive intervals dt = 500 s.
+      figure:
+        number: 44
+        page: 43
+        caption: Mean Knowledge Error in SSO Orbit
+        description: Step plots. X between -20 and +55 deg (peak at 9000 s). Y between -90 and +20 deg
+          (dips at 3500 and 15000 s). Z between -40 and +50 deg.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig044.png
+    mean_performance_error:
+      definition: Eq. 14 MPE(dt) = (1/dt) integral of e_p(t) dt, dt = 500 s.
+      figure:
+        number: 45
+        page: 44
+        caption: Mean Performance Error in SSO Orbit
+        description: Step plots. X between -140 and +50 deg (dip at 15500 s). Y between -80 and +40 deg.
+          Z between -100 and +100 deg.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig045.png
+    relative_knowledge_error:
+      definition: Eq. 15 RKE(t, dt) = e_k(t) - (1/dt) integral of e_k(t) dt, dt = 500 s.
+      figure:
+        number: 46
+        page: 44
+        caption: Relative Knowledge Error in SSO Orbit
+        description: Same shape as Figure 42. Bursts +/-200 deg in the eclipse windows. Velocity errors
+          small noise.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig046.png
+    relative_performance_error:
+      definition: Eq. 16 RPE(t, dt) = e_p(t) - (1/dt) integral of e_p(t) dt, dt = 500 s.
+      figure:
+        number: 47
+        page: 45
+        caption: Relative Performance Error in SSO Orbit
+        description: X +/-300 deg spikes in the three eclipse windows. Y +/-100 deg. Z +/-300 deg.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig047.png
+    drift_performance_error:
+      definition: Eq. 17 DPE(dt1, dt2) = mean of e_p over dt1 minus mean over dt2, dt1 = dt2 = 250 s.
+      figure:
+        number: 48
+        page: 45
+        caption: Drift Performance Error in SSO Orbit
+        description: Step plots, all axes within +/-300 deg. Largest excursions +/-200 deg between 9000
+          and 12000 s.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig048.png
+    conclusion: 'Large knowledge errors occur during eclipse because sun sensor measurements are absent.
+      Performance errors are skewed during each eclipse and for a short period after.
+
+      '
+  - id: '4.5'
+    title: Geolocation budgets
+    pages: 45-49
+    summary: The total budget is split into one budget per sensor error source.
+    budgets:
+    - name: Magnetometer detumbling
+      page: 46
+      figures:
+      - number: 49
+        caption: Magnetometer noise budget - Velocities
+        description: 0 to 2.5e4 s. omega1 oscillates -2 to 3 rad/s with a slowly decaying envelope. omega2
+          0 to 2.5. omega3 -0.4 to 0.6.
+      - number: 50
+        caption: Magnetometer noise budget - Velocities Magnitude
+        description: Magnitude decays almost linearly from 2.3 to 0.9 rad/s over 2.5e4 s.
+      result: Maximum viable noise magnitude 5.5e-6 T.
+    - name: Magnetometer nominal
+      pages: 46-47
+      figures:
+      - number: 51
+        caption: Nominal Magnetometer noise budget - estimation error
+        description: 0 to 6000 s. Angle errors noise +/-20 deg, bursts +/-200 deg between 1800 and 3000
+          s (eclipse). Velocity errors noise +/-0.2 rad/s.
+      result: Maximum viable noise standard deviation stated as 0.42 T.
+    - name: Coarse sun sensor
+      page: 47
+      figures:
+      - number: 52
+        caption: Coarse sun sensor noise budget - estimation error
+        description: Same layout. Angle bursts 2000 to 3000 s. omega1 error +/-0.2 to 0.4, omega2 and
+          omega3 +/-0.1.
+      result: Noise proportional to CSS current. Maximum viable proportionality constant 0.3.
+    - name: Gyroscope noise
+      pages: 47-48
+      figures:
+      - number: 53
+        caption: Gyro white Gaussian noise - estimation error
+        description: Angle bursts +/-200 deg at 1800 to 3000 s. omega1 error +/-0.04, omega2 +/-0.05,
+          omega3 +/-0.05.
+      result: Viable noise magnitude 0.026 rad/s.
+    - name: Gyroscope bias
+      pages: 48-49
+      figures:
+      - number: 54
+        caption: Gyroscope bias budget - estimation error
+        description: 'Angle errors oscillate rapidly +/-200 deg between 1800 and 3000 s. omega1 error
+          grows to 0.4 rad/s, omega2 to -0.4, omega3 to -0.2, then all return to 0 after 3000 s.
+
+          '
+      result: Viable bias drift 7.75e-3 rad/s.
+  - id: '4.6'
+    title: Stand-by mode dynamics analysis
+    page: 49
+    method: Disturbance torques only. No attitude or rate control.
+    figure:
+      number: 55
+      caption: Safe Mode Angular Velocities
+      description: '0 to 6e4 s. Velocities-x oscillates +/-5e-3 rad/s in bursts. Velocities-y +/-4e-3.
+        Velocities-z drifts between 0 and -0.1 rad/s with a period of about 2e4 s.
+
+        '
+    conclusion: Angular velocity stable for at least 10 orbits.
+  - id: '4.7'
+    title: Delta-v budget
+    page: 49
+    content: No orbital manoeuvres planned. Delta-v calculation omitted.
+- id: '5'
+  title: AOCS Control and determination algorithms
+  pages: 50-75
+  subsections:
+  - id: '5.1'
+    title: Orbit Propagator
+    pages: 50-56
+    summary: SGP4 chosen for precision, low computational load and wide LEO use. Initialised by TLE. Six
+      simulation TLEs. Default SSO TLE is 600 km, 11 PM.
+    tles:
+      line1_common: 1 69696U 16025E 23183.00000000 .00002000 00000-0 49111-4 0 6969
+      rows:
+      - table: XII
+        orbit: 6 LTAN, 500 km
+        line2: 2 69696 97.3759 191.5890 0001000 00.0000 000.0000 15.24261762696969
+      - table: XIII
+        orbit: 9 LTAN, 500 km
+        line2: 2 69696 97.3759 236.5890 0001000 00.0000 000.0000 15.24261762696969
+      - table: XIV
+        orbit: 11 LTAN, 500 km
+        line2: 2 69696 97.3759 266.5890 0001000 00.0000 000.0000 15.24261762696969
+      - table: XV
+        orbit: 6 LTAN, 600 km
+        line2: 2 69696 97.7640 191.5890 0001000 00.0000 000.0000 14.89144204204206
+      - table: XVI
+        orbit: 9 LTAN, 600 km
+        line2: 2 69696 97.7640 236.5890 0001000 00.0000 000.0000 14.89144204204206
+      - table: XVII
+        orbit: 11 LTAN, 600 km
+        line2: 2 69696 97.7640 266.5890 0001000 00.0000 000.0000 14.89144204204206
+    figures:
+    - number: 56
+      page: 51
+      caption: SSO TLE satellite position ECI in 6 hours
+      description: 0 to 2.2e4 s. X_eci sinusoid +/-0.7e7 m, about 4 cycles. Y_eci +/-1.5e6 m. Z_eci +/-0.7e7
+        m.
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig056.png
+    - number: 57
+      page: 51
+      caption: SSO TLE satellite position LLH in 6 hours
+      description: 'Latitude triangular wave +/-83 deg. Longitude sawtooth -180 to +180 deg with about
+        4 wraps. Altitude between 4.95e5 and 5.21e5 m, two peaks per orbit alternating at about 5.06e5
+        and 5.21e5 m.
+
+        '
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig057.png
+    - number: 58
+      page: 52
+      caption: SSO TLE Orbital Parameters in 6 hours
+      description: 'Argument of perigee linear from 0 to -0.015. RAAN linear from 0.179 to 0.1836. Inclination
+        constant about 1.7 rad. Mean anomaly sawtooth 0 to 6.28 with period about 5500 s.
+
+        '
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig058.png
+    - number: 59
+      page: 53
+      caption: SSO TLE satellite position ECI in 24 hours
+      description: Same amplitudes as Figure 56, about 15.7 cycles.
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig059.png
+    - number: 60
+      page: 53
+      caption: SSO TLE satellite position LLH in 24 hours
+      description: Same ranges as Figure 57 over 24 hours.
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig060.png
+    - number: 61
+      page: 54
+      caption: SSO TLE Orbital Parameters in 24 hours
+      description: Argument of perigee 0 to -0.06. RAAN 0.179 to 0.196. Inclination 1.7. Mean anomaly
+        15 sawtooth cycles.
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig061.png
+    - number: 62
+      page: 55
+      caption: SSO TLE Orbital Parameters in 20 days
+      description: 0 to 1.73e6 s. Argument of perigee 0 to -1.23. RAAN 0.18 to 0.52. Inclination 1.7 constant.
+        Mean anomaly fills the band 0 to 6.28 as a solid block.
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig062.png
+    sampling: Once per second in nominal mode during the calculations slot.
+    inputs:
+    - Epoch
+    - Orbital parameters initialised from the downloaded TLE
+    outputs:
+    - Satellite position
+    - Satellite velocity
+    - Inclination
+    - Argument of perigee
+    - Right ascension of the ascending node
+    - Mean anomaly
+  - id: '5.2'
+    title: On-board ephemeris
+    pages: 56-60
+    sun_position:
+      id: 5.2.1
+      source: Vallado ephemeris model [6], software at celestrak.com/software/vallado-sw.php.
+      algorithm_1:
+      - T_UT1 = (JD_UT1 - 2451545.0) / 36525
+      - lambda_M = 280.460 deg + 36000.771 T_UT1
+      - T_TDB approx T_UT1
+      - M = 357.5291092 deg + 35999.05034 T_TDB
+      - lambda_ecliptic = lambda_M + 1.914666471 deg sin(M) + 0.019994643 sin(2M)
+      - r = 1.000140612 - 0.016708617 cos(M) - 0.000139589 cos(2M)
+      - epsilon = 23.439291 deg - 0.0130042 T_TDB
+      - r_ECI = r [cos(lambda), cos(epsilon) sin(lambda), sin(epsilon) sin(lambda)] AU
+      - alpha = arctan(cos(epsilon) tan(lambda))
+      - delta = arcsin(sin(epsilon) sin(lambda))
+      figure:
+        number: 63
+        page: 58
+        caption: SSO TLE sun position in 20 days
+        description: 'Three panels in AU over 0 to 1.73e6 s. Component 1 linear from -0.18 to -0.49. Component
+          2 curves down from 0.92 to 0.815. Component 3 curves down from 0.398 to 0.353.
+
+          '
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig063.png
+      sampling: Once per second in nominal mode.
+      inputs:
+      - Time in JD format
+      outputs:
+      - Sun position in ECI
+    eclipse:
+      id: 5.2.2
+      source: Vallado [6] and Jia et al. [7]. Implemented in simulation. May run on board later for sensor
+        sanity checks.
+      algorithm_2:
+      - x1 = Re AU / (Rs + Re)
+      - alpha1 = pi - arccos(Re / x1) - arccos(Re / |r|)
+      - x2 = Re AU / (Rs - Re)
+      - alpha2 = arccos(Re / x2) - arccos(Re / |r|)
+      - alpha = pi - arccos(rs . r / (|rs| |r|))
+      - 'if alpha2 < alpha < alpha1: Penumbral'
+      - 'if alpha < alpha2: Umbral'
+      - 'else: No eclipse'
+      figures:
+      - number: 64
+        page: 60
+        caption: SSO TLE eclipse in 1 hour
+        description: Value 2 (umbral) for the first 55% of the hour, then 0. A brief value 1 (penumbral)
+          at the transition.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig064.png
+      - number: 65
+        page: 60
+        caption: SSO TLE eclipse in 6 hours
+        description: Eight rectangular pulses of value 2, each about one third of an orbit.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig065.png
+      sampling: Once per second in nominal mode.
+      inputs:
+      - Satellite position in ECI
+      - Sun position in ECI
+      outputs:
+      - Eclipse state umbral
+      - penumbral or none
+  - id: '5.3'
+    title: Magnetic field model
+    pages: 60-62
+    model: IGRF, software from [8].
+    figures:
+    - number: 66
+      page: 61
+      caption: SSO TLE magnetic field in 1 hour
+      description: 'nT over 0 to 3600 s. B1 from 1e4 down to -4.2e4 at 600 s, up to 3.8e4 at 2200 s, down
+        to -3e4 at 3600 s. B2 from 0 to -0.4e4 at 400 s, up to 1.3e4 at 1900 s, down to -0.9e4. B3 from
+        3.2e4 down to -4.5e4 at 1400 s, up to 2.2e4 at 2900 s, down to -1e4.
+
+        '
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig066.png
+    - number: 67
+      page: 61
+      caption: SSO TLE magnetic field in 6 hours
+      description: B1 oscillates +/-4e4 nT. B2 +/-1.3e4 irregular. B3 between -5e4 and +3e4.
+      file: local/extraction_pipeline/figures/DDJF_AOCS/fig067.png
+    sampling: Once per second in nominal mode.
+    inputs:
+    - Time
+    - Latitude
+    - Longitude
+    - Altitude
+    - Coordinate system, set to geodetic
+    outputs:
+    - Magnetic field in NED
+  - id: '5.4'
+    title: Sensor processing algorithms
+    pages: 62-66
+    sample_handling: 'Control needs measurements at 10 Hz. Sensors sample much faster. Two options, decision
+      deferred: use the latest sample as-is and discard the rest, or keep all samples between timesteps
+      and feed the median of the samples closest to the next timestep, which filters spikes.
+
+      '
+    css_filtering:
+      id: 5.4.1
+      text: Photodiode currents on opposite faces are added with sign. The sums form the sun vector. The
+        vector is normalised.
+    wahba:
+      id: 5.4.2
+      state_vector: 'Eq. 18 x = (q1:4, omega, beta): ECI-to-body quaternion, body rate relative to ECI,
+        gyro bias.'
+      loss_function: Eq. 19 L(A) = 1/2 sum a_i ||b_i - A r_i||^2. Unit vectors are sun and magnetic field
+        in body and ECI. Weights 1.
+      algorithm_3_svd:
+      - B = a1 sun_body sun_eci^T + a2 mgn_body mgn_eci^T
+      - '[U, S, V] = svd(B)'
+      - d = det(U) det(V)
+      - 'if d < 0: negate column 3 of U'
+      - A = U V^T
+    initial_bias:
+      id: 5.4.3
+      equations:
+      - 'Eq. 20: omega(t) = 2 dq/dt q^-1(t)'
+      - 'Eq. 21: omega_{k-1,k} = 2 (dq / dt) q_k^-1'
+      - 'Eq. 22: omega_mean = sum_{k=2..n} omega_{k-1,k} / (n - 1)'
+      - 'Eq. 23: beta_initial = omega_mean - omega_measured'
+      text: Wahba solved over n successive steps. Quaternion derivative computed numerically.
+    mekf:
+      id: 5.4.4
+      concept: 'Estimates the error between real and estimated global quaternion and updates the global
+        quaternion. Angular velocity is not propagated because the dynamic model is uncertain. The bias-corrected
+        gyro measurement is used instead.
+
+        '
+      measurement_function: Eq. 24 b_meas = q^-1 (x) b (x) q. Sun sensor expectation uses the CSS model
+        of 6.2.5.3 without noise.
+      variables:
+      - Covariance matrix P
+      - Q process uncertainty
+      - R measurement uncertainty
+      - Analytic Jacobians
+      jacobians:
+        F: '[[-[omega x], -I3x3], [0, 0]]'
+        H: rows [A(q) r_i x, 0] for each reference vector r_i
+      algorithm_4_predict:
+      - x_{k+1|k} = f(x_{k|k}, u_k)
+      - A = [[-F_k, Q6x6], [0, F_k^T]]
+      - B = exp(A dt)
+      - Phi_k = B(7:12, 7:12)
+      - Q_s = Phi_k B(1:6, 7:12)
+      - P_{k+1|k} = Phi_k P Phi_k^T + Q_s
+      algorithm_5_correct:
+      - K = P H^T (H P H^T + R)^-1
+      - epsilon = K [z - h(x)]
+      - q_error = [1, 0.5 eps1, 0.5 eps2, 0.5 eps3]
+      - q = q (x) q_error
+      - b = b + epsilon(4:6)
+      - q = q / norm(q)
+      - P = (I - K H) P
+      bias_model: Eq. 26 beta_dot = 0 in predict. Eq. 27 residual y = z - h(x). Bias updates through the
+        correct step.
+      albedo_compensation: Albedo calculation integrated inside the MEKF correct step, provided the albedo
+        model is accurate.
+    sampling: Every 0.1 s in nominal mode during the determination slots.
+    inputs:
+    - Magnetometer measurements
+    - Gyroscope measurements
+    - Sun sensor measurements
+    outputs:
+    - Quaternion ECI to body
+    - Angular velocity of body relative to ECI in body frame
+  - id: '5.5'
+    title: Estimation, guidance and control algorithms
+    pages: 66-67
+    detumbling: 'MEKF disabled. The magnetic field derivative bdot stands in for angular velocity. Eq.
+      28 m_i = -K bdot_i. Filtering per 5.4 handles faulty samples.
+
+      '
+    nominal: 'SGP4 estimates position. Ephemeris and IGRF give sun and field vectors. Wahba gives the
+      initial quaternion. Consecutive Wahba solutions give rate. Combined with gyro data they give the
+      initial bias. MEKF then predicts at 10 Hz and corrects with sensor data. A PD at 10 Hz computes
+      torque. Eq. 29 q_ob = q_oi (x) q_ib. Eq. 30 omega_b,ob = omega_b,ib - omega_b,io, with omega_b,io
+      = [0, w_o, 0].
+
+      '
+  - id: '5.6'
+    title: Actuator mapping and command processing algorithms
+    pages: 68-72
+    controllers:
+      bdot:
+        equations:
+        - 'Eq. 31: m_i = -K bdot_i'
+        - 'Eq. 32: bdot = (b2 - b1) / 0.1'
+        - 'Eq. 33: tau_m = m x b'
+        algorithm_6_scaling: For each axis clamp m_i to +mmax if above, to -mmax if below, else keep m_initial.
+        requirements_closeout:
+        - id: ADCS-FUN-180
+          text: The de-tumbling shall be performed using only magnetic control without ground contact.
+          status: Compliant in Phase C. Theoretical analysis and simulations both use magnetic actuation
+            solely.
+          reference: Section 5.6, Section 6.4
+      pd:
+        equations:
+        - 'Eq. 34: dq = [dq1, dq2:4] = q_c^-1 (x) q'
+        - 'Eq. 35: T_commanded = -sign(dq1) Kp dq2:4 - kd omega'
+        text: Uses both actuators and all sensors. Drives the current quaternion to the commanded constant
+          quaternion q_c and stabilises there.
+      sun_pointing_pd:
+        goal: Drive the -X and +Y faces to face the sun at 45 deg and stabilise.
+        equations:
+        - 'Eq. 36: dq = [S . P, S x P], normalised. S is the sun vector in body frame. P is the unit vector
+          to the centre of the edge between -X and +Y.'
+        - If the angle between S and P is 180 deg, dq = [0, 1, 1, 1]^T.
+        - 'Eq. 37: T_commanded = -sign(dq1) Kp dq2:4 - kd omega'
+      parameters_note: Controller parameters are in Table XXI, Control Parameters. Quaternion representation
+        covers -180 to +180 deg.
+      requirements_closeout:
+      - id: ADCS-FUN-110
+        text: The ADCS shall fulfill the attitude range between -180 to 180 deg on the X, Y and Z axes.
+    sampling: B-dot every 0.1 s in detumbling mode. PD every 0.1 s in nominal mode.
+    inputs:
+    - Orbit to body quaternion
+    - Angular velocity between orbit and body frame in body frame
+    - Magnetic field vector from magnetometers in body frame
+    outputs:
+    - Torques for magnetorquers only (B-dot) or magnetorquers and reaction wheel (PD)
+    control_torque_allocation:
+      source: Forbes and Damaren [9]. Geometric decomposition for the Z axis shared by magnetorquer and
+        wheel.
+      equations:
+      - 'Eq. 38: u = u_par + u_perp (relative to the body-frame field vector)'
+      - 'Eq. 39: tau_m = u_perp'
+      - 'Eq. 40: tau_w = u_par'
+      - 'Eq. 41: u = tau_m + tau_w = -tau_w_perp + u_perp + tau_w = u_perp + tau_w_par = u_perp + u_par'
+      - 'Eq. 42: u_par = tau_w <=> b^T b u = b^T b tau_w'
+      - 'Eq. 43: tau_w = [0, 0, 1] tau_z'
+      - 'Eq. 44: tau_z = b^T u / b_z'
+      - 'Eq. 45: tau_m = -tau_w_perp + u_perp = skew(b)^T skew(b) (-tau_w + u)'
+      - 'Eq. 46: u = k_ma tau_m_hat + k_wa tau_w_hat'
+      - 'Eq. 47: k_ma = (tau_m_hat^T - (tau_w_hat^T tau_m_hat) tau_w_hat^T) u / (1 - (tau_w_hat^T tau_m_hat)^2);
+        k_wa symmetric'
+      - 'Eq. 48: u = tau_m + tau_w (no saturation)'
+      - 'Eq. 49: tau_m = k_ma tau_m_hat, tau_w = k_wa tau_w_hat'
+      underactuation_note: If b_z = 0 the parallel component cannot be applied. This is instantaneous
+        and not a major issue.
+      figure:
+        number: 68
+        page: 71
+        caption: Wheel Torques [9]
+        description: 'Vector diagram. b horizontal to the right. u at an angle above b, split into u_par
+          along b and u_perp vertical. Wheel axis a at an angle. tau_w along a, split into tau_w_par horizontal
+          and tau_w_perp vertical. tau_m = -tau_w_perp + u_perp drawn as a vertical vector pointing down.
+
+          '
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig068.png
+  - id: '5.7'
+    title: Control action discretisation
+    pages: 72-75
+    slot_allocation:
+      cycle: 10 slots of 0.1 s, total 1 s.
+      detumbling: Slot 1 empty. Slots 2 and 3 magnetometer measurements. Slots 4 to 10 magnetorquer torque
+        from B-dot.
+      nominal: Slot 1 SGP4, magnetic field, sun position, eclipse and FDIR checks. Slots 2 and 3 measurements
+        and determination. Slots 4 to 10 actuator torque from PD, computed at the start of each slot.
+    study: Cycle duration varied. Slot count and procedures unchanged. Slot length is one tenth of the
+      cycle. Procedure rate is ten times the cycle rate.
+    cases:
+    - cycle_s: 2
+      frequency_Hz: 0.5
+      detumbling_figures:
+      - number: 69
+        page: 73
+        caption: Velocity magnitude - Detumbling cycle duration 2 sec
+        description: Magnitude from 0.91 rad/s to 0.02 over 8300 s. Plateaus at 0.55 (1500 to 2000 s)
+          and 0.28 (3000 s).
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig069.png
+      - number: 70
+        page: 73
+        caption: Velocities - Detumbling cycle duration 2 sec
+        description: x and y oscillate +/-1 and decay by 1500 s. y drifts from -0.4 to 0 by 4000 s. z
+          from 0.5 to 0 by 1000 s.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig070.png
+      detumbling_result: Detumbling capability unchanged.
+      nominal_figures:
+      - number: 71
+        page: 74
+        caption: APE - Nominal cycle duration 2 sec
+        description: Z +/-200 deg spikes at 2500 to 3000 s. Y +/-60 deg. X +/-200 deg swings 2000 to 4000
+          s.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig071.png
+      - number: 72
+        page: 74
+        caption: AKE - Nominal cycle duration 2 sec
+        description: Angle error bursts +/-200 deg at 2000 to 3000 s. Velocity errors noise.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig072.png
+      nominal_result: Considerably larger performance errors.
+    - cycle_s: 0.5
+      frequency_Hz: 2
+      detumbling_figures:
+      - number: 73
+        page: 74
+        caption: Velocity magnitude - Detumbling cycle duration 0.5 sec
+        description: Magnitude from 0.91 to 0.02 by 2.5e4 s.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig073.png
+      - number: 74
+        page: 74
+        caption: Velocities - Detumbling cycle duration 0.5 sec
+        description: x and y +/-1 decay by 1e4 s. y drifts -0.5 to 0 by 1.6e4 s. z 0.5 to 0 by 5000 s.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig074.png
+      detumbling_result: Detumbling capability unchanged.
+      nominal_figures:
+      - number: 75
+        page: 75
+        caption: APE - Nominal cycle duration 0.5 sec
+        description: Z +/-200 deg at 2500 to 3000 s. Y +/-100 deg. X +/-200 deg at 2500 to 3000 s.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig075.png
+      - number: 76
+        page: 75
+        caption: AKE - Nominal cycle duration 0.5 sec
+        description: Angle error bursts at 2000 to 3000 s.
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig076.png
+      nominal_result: Robustness improves.
+    conclusion: 'Detumbling is insensitive to cycle length. Nominal errors improve with a shorter cycle.
+      Magnetorquers need discharge time so magnetometer reads stay clean. Chosen cycle is 1 s.
+
+      '
+- id: '6'
+  title: Simulations
+  pages: 75-127
+  subsections:
+  - id: '6.1'
+    title: Introduction
+    pages: 75-76
+    simulation: 'One simulation, "Total AOCS Simulation". Nominal part: orbit propagator, IGRF and sun
+      model produce sensor data for the MEKF; results feed the PD. Detumbling part: magnetometer data
+      feeds B-dot; torque goes to magnetorquers.
+
+      '
+    issue: Significant error during eclipse. Unreliable CSS data raises knowledge error and pointing deteriorates.
+    parameter_change: 'Text reads "magnetic dipole set to 0.2 Am2 instead of 0.2 Am2" because the magnetorquer
+      design may not reach its maximum and performance near maximum may be suboptimal. All plots in the
+      document come from this simulation.
+
+      '
+  - id: '6.2'
+    title: Simulation model
+    pages: 76-96
+    reference_frames:
+      id: 6.2.1
+      frames:
+      - name: Earth Centered Inertial
+        definition: Origin at Earth centre. Z along Earth rotation axis. X to vernal equinox. Y by right
+          hand rule.
+        figure:
+          number: 77
+          page: 76
+          caption: ECI and ECEF Frames
+          description: 'Sphere with shaded equatorial disc. Z_ECI,ECEF up. X_ECI toward the vernal equinox.
+            X_ECEF and Y_ECEF rotated from the ECI axes by theta_GST.
+
+            '
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig077.png
+      - name: Earth-Centered Earth-Fixed
+        definition: X and Y rotate with Earth. Z same as ECI. X at the prime meridian on the equator.
+      - name: Orbit Frame
+        definition: Origin on the satellite. Z along the velocity vector. X toward nadir. Y by right hand
+          rule.
+        figure:
+          number: 78
+          page: 77
+          caption: NED Frame (caption mismatch, the drawing shows the orbit frame)
+          description: Earth sphere with equatorial disc. Satellite box on an orbit arc. X_ORBIT toward
+            Earth centre. Z_ORBIT tangent to the orbit. Y_ORBIT completes the triad.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig078.png
+      - name: NED Frame
+        definition: Used for the IGRF field. X true north. Z nadir. Y by right hand rule.
+        figure:
+          number: 79
+          page: 78
+          caption: NED Frame
+          description: Sphere with North Pole axis. Two satellite boxes at different latitudes. X_NED
+            toward north, Y_NED east, Z_NED toward Earth centre with dashed lines.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig079.png
+      - name: Body Frame
+        definition: Origin at geometric centre. X+ at the patch antenna. Z+ toward the deployable antenna.
+          Y+ by right hand rule.
+        figure:
+          number: 80
+          page: 79
+          caption: Body Frame
+          description: Same drawing as Figure 2.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig080.png
+    transformation_matrices:
+      id: 6.2.2
+      equations:
+      - 'Eq. 50: R_IE = [[cos th, sin th, 0], [-sin th, cos th, 0], [0, 0, 1]] (ECI to ECEF)'
+      - 'Eq. 51: theta_GST = lambda_0 + omega t, omega = 7.29211586e-5 rad/s'
+      - 'Eq. 52: R_IO 3x3 from RAAN Omega, inclination i and omega = argument of perigee + mean anomaly
+        (ECI to orbit) [11]'
+      - 'Eq. 53: rows adjusted for the orbit frame definition: R_IO = [-R_IO,1; R_IO,3; R_IO,2]'
+      - 'Eq. 54: R_NE from latitude and longitude (NED to ECEF)'
+      - 'Eq. 55: R_OB = I + 2 eta S(eps) + 2 S^2(eps); R_BO = R_OB^T (orbit to body)'
+      figure:
+        number: 81
+        page: 80
+        caption: ECI to orbit transformation matrix
+        description: 'Classical orbital elements diagram. Equator, satellite orbit plane, vernal equinox,
+          ascending node. Angles Omega, omega and inclination i. Axes z1 z2, z3 z4, x1, x2 x3, x4.
+
+          '
+        file: local/extraction_pipeline/figures/DDJF_AOCS/fig081.png
+    environmental_models:
+      id: 6.2.3
+      sources:
+      - 12
+      - 10
+      - 13
+      gravitational_torque:
+        equations:
+        - 'Eq. 56: tau_g = 3 omega_0^2 R_OB,x x I R_OB,x'
+        - 'Eq. 57: omega_o = sqrt(mu / Rc^3), mu = G M_E, Rc = 6371 km + 500 km'
+      aerodynamic_drag:
+        equations:
+        - 'Eq. 58: tau_ad = 1/2 rho Cd A V^2 (u_v x (C_pa - C_m)), Cd = 2 per FYS design specification'
+        - 'Eq. 59: C_pa = integral x P(x) dx / integral P(x) dx; P constant so C_pa at centre of affected
+          area'
+        note: Spin dissipation torque neglected as much smaller.
+      solar_radiation_pressure:
+        equations:
+        - 'Eq. 60: tau_srp = (Fs / c) As (1 + q) cos(i) (u_s C_ps), q = 0.6 assumed, C_ps at centre of
+          affected area'
+      residual_magnetic_torque:
+        equations:
+        - 'Eq. 61: tau_rm = m x b'
+        - 'Eq. 62: m = m_const + m_var'
+        - 'Eq. 63: m_var < m_const / 9'
+        note: Total residual moment can only be measured after assembly.
+      disturbance_plots:
+        initial_rate_rad_s: '[0.035, 0.035, 0.035]'
+        time_axis: 0 to 6e4 s as plotted (text says 1 orbit)
+        figures:
+        - number: 82
+          page: 83
+          caption: Aerodynamic Torque Disturbances
+          description: x +/-4e-8 Nm oscillating at start, settles near 0.5e-8. y from -4e-8 to 1e-8, settles
+            near -0.5e-8. z from -3e-8 to 2e-8, settles near 0.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig082.png
+        - number: 83
+          page: 83
+          caption: Magnetic Residual Dipole Disturbances
+          description: 'Axis labelled "Torque [Am2]", scale 1e-7. x +/-3e-7 at start, then slow wave peaking
+            2.8e-7 at 2.5e4 s. y slow wave from -3e-7 to +3e-7 with peak at 3.5e4 s. z from 0 to -3e-7
+            at 4e4 s then rising.
+
+            '
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig083.png
+        - number: 84
+          page: 84
+          caption: Solar Pressure Torque Disturbances
+          description: x +/-1e-9 Nm with spikes at 1e4, 2.5e4 and 5e4 s. y +/-1e-9. z -1e-9 to 0.5e-9.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig084.png
+        - number: 85
+          page: 84
+          caption: Gravitational Disturbances
+          description: x +/-6e-8 Nm oscillation decaying to 0 by 1e4 s. y same. z +/-1.5e-9.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig085.png
+        - number: 86
+          page: 84
+          caption: Total Disturbances
+          description: Shape follows the residual dipole torque. +/-3e-7 Nm per axis.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig086.png
+        - number: 87
+          page: 84
+          caption: Total Disturbances Magnitude
+          description: '0 to 4e-7 Nm. Oscillations until 0.5e4 s. 3.5e-7 at 1e4 s. Dip to 2.3e-7 at 3e4
+            s. Peak 3.6e-7 at 4e4 s. Minimum 0.6e-7 at 5.2e4 s. Then 1.9e-7.
+
+            '
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig087.png
+      albedo_effect:
+        id: 6.2.3.5
+        text: 'Earth albedo adds a second light source for the sun sensors. Modelled with the Earth Albedo
+          Toolbox for MATLAB [14] using NASA TOMS reflectivity data [15]. Compensation inside the MEKF.
+          CSS modelling in 6.2.5.3.
+
+          '
+    propagators:
+      id: 6.2.4
+      orbit: SGP4 as in 5.1.
+      kinematic:
+        equations:
+        - 'Eq. 64: q_dot = 1/2 q (.) omega = 1/2 Xi(q) omega'
+        - 'Eq. 65: Xi(q) = [[q4, -q3, q2], [q3, q4, -q1], [-q2, q1, q4], [-q1, -q2, -q3]]'
+        - 'Eq. 66: omega = 2 Xi^T(q) q_dot'
+      dynamic:
+        equations:
+        - 'Eq. 67: omega_dot = I^-1 [tau - omega x (I omega)], about the centre of mass'
+        - 'Eq. 68: tau_total = tau_actuators + tau_disturbances'
+        - 'Eq. 69: detumbling tau_actuators = tau_magnetic'
+        - 'Eq. 70: nominal tau_actuators = tau_magnetic + tau_rw'
+      safe_mode:
+        id: 6.2.4.4
+        text: Actuator torque zero. Effect of perturbations over 10 orbits.
+        figures:
+        - number: 88
+          page: 86
+          caption: Safe Mode Angular Velocities
+          description: Same plot as Figure 55.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig088.png
+        - number: 89
+          page: 86
+          caption: Safe Mode Euler Angles
+          description: X, Y, Z angles +/-200 deg with dense fast oscillation bands over 0 to 6e4 s. Uncontrolled
+            tumbling.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig089.png
+    sensor_models:
+      id: 6.2.5
+      magnetometer:
+        equation: 'Eq. 71: b_hat = (I + A) b + eta'
+        text: 'Bias, scale and white noise terms. RM3100 has no inherent bias drift. Calibration removes
+          bias and scale. Noise is additive Gaussian white. Manufacturer tests [16] give zero mean and
+          about 20 nT standard deviation. The model uses 30 nT from the datasheet.
+
+          '
+      gyroscope:
+        equations:
+        - 'Eq. 72: omega(t) = (1 + A) omega_true(t) + beta_true(t) + eta_v'
+        - 'Eq. 73: beta_true_dot = eta_u'
+        - 'Eq. 74: omega_{k+1} = (I + A) omega_true_{k+1} + 1/2 (beta_{k+1} + beta_k) + (sigma_v^2 / dt
+          + 1/12 sigma_u^2 dt)^1/2 N_vk'
+        - 'Eq. 75: beta_{k+1} = beta_k + sigma_u dt^1/2 N_uk'
+        note: Scale factors and misalignments not yet modelled because the satellite is not assembled.
+      coarse_sun_sensor:
+        frames: Six sensor frames. Four by rotating the body frame about Y by 0, 90, -90, 180 deg. Two
+          by rotating about Z by 90, -90 deg.
+        albedo_direction: Assumed from nadir. Nadir vector from the negated ECI position rotated to body.
+        equations:
+        - 'Eq. 76: i = I_s cos(theta)'
+        - 'Eq. 77: cos(theta) = source_sensor . [1, 0, 0]^T; negative means no light'
+        - 'Eq. 78: i_sun = sun_sensor . [1, 0, 0]^T'
+        - 'Eq. 79: i_albedo = albedo nadir_sensor . [1, 0, 0]^T'
+        - 'Eq. 80: i_total = (i_sun + i_albedo)(1 +/- 0.01 w_k), w Poisson with lambda = 1'
+        - 'Eq. 81: sun_meas = (i1 - i4, i6 - i5, i2 - i3) normalised'
+    actuator_models:
+      id: 6.2.6
+      magnetorquers:
+        text: ISIS iMTQ with two rods (X, Y) and one air core (Z). Specification table reference broken
+          ("??").
+        equation: 'Eq. 82: m = b x tau_m / (b^T b)'
+      saturation:
+        source: Forbes and Damaren [9]
+        equations:
+        - 'Eq. 83: tau_m^s = k_ma^s tau_m_hat = b^x^T m^s, m^s = k_ma^s m'', m'' = m / ||tau_m||, k_ma^s
+          = min(|mmax / m''_1|, |mmax / m''_2|, |mmax / m''_3|)'
+        - 'Eq. 84: u^s = k_ma^s tau_m_hat + k_wa^s tau_w_hat, k_wa^s = k_ma^s k_wa / k_ma'
+        - 'Eq. 85: tau_m = k_ma^s tau_m_hat, tau_w = k_wa^s tau_w_hat'
+        note: Wheel torque scales so that u_hat and u_s_hat stay collinear.
+      residual_dipole_compensation:
+        id: 6.2.6.3
+        estimate_Am2: '[0.048, 0.051, 0.047]'
+        equation: 'Eq. 86: m_applied = m_commanded - m_hat'
+      magnetorquer_power:
+        equations:
+        - 'Eq. 87: m = mu_t N I A; rods mu_t = 0.3 (length / diameter)^1.5; air core mu_t = 1'
+        - 'Eq. 88: I_i = (b x tau_m)_i / (mu_t,i N_i A_i b^T b)'
+        - 'Eq. 89: V_i = I_i R_i'
+        - 'Eq. 90: P_i = V_i I_i'
+      reaction_wheel:
+        equations:
+        - 'Eq. 91: tau_w = Jw Omega_dot + b Omega + c sign(Omega) [17]'
+        - 'Eq. 92: Jw = h_max / Omega_max, h_max = 0.3 mNms, Omega_max = 15000 rpm'
+        - 'Eq. 93: free decay Omega = Omega_0 (e^-beta t - e^-beta tf) / (1 - e^-beta tf), beta = b /
+          Jw; least squares gives b and c'
+        - 'Eq. 94: tau_w = k_m I'
+        - 'Eq. 95: k_m I = Jw Omega_dot + b Omega + c sign(Omega), steady state fit for k_m'
+        - 'Eq. 96: I = tau_w / k_m'
+        - 'Eq. 97: V = I R_b'
+        - 'Eq. 98: P = V I'
+        note: Friction constants and motor constant are rough estimates until the component is tested.
+      reaction_wheel_saturation:
+        equations:
+        - 'Eq. 99: h = h_s + h_w'
+        - 'Eq. 100: h_dot = 0 => h_s_dot = -h_w_dot'
+        - 'Eq. 101: h = Jw Omega'
+        - 'Eq. 102: omega_s_dot = -(Jw / Js) Omega_w_dot'
+        - 'Eq. 103: h_dot = tau_m'
+        desaturation_procedure:
+        - 'Eq. 104: tau_m,added = K h_w_dot, K by trial and error'
+        - Add tau_m,added to tau_m,init from Eq. 45.
+        - Recompute the dipole with Eq. 82.
+        - Clamp the dipole to 0.2 Am2 per magnetorquer.
+        - Recompute tau_m,fin.
+        - 'Eq. 105: tau_w,init = tau_m,fin - tau_m,init'
+      zero_crossings:
+        id: 6.2.6.7
+        text: 'Largest model error at start from rest and when the speed crosses the dead-zone around
+          zero. RW210 dead-zone range value is missing in the text. Hyperion supplied figures for +/-25,
+          +/-50, +/-100 and +/-200 rpm/s. Linear approximation between them. The referenced figure is
+          missing ("??").
+
+          '
+    sw_hw_delays:
+      id: 6.2.7
+      sw_method: 'AOCS software exists only in MATLAB. C implementation for the MCU comes in phase D.
+        MATLAB delays are multiplied by an experimental constant C = 3.65 (Eq. 106) measured with the
+        B-dot controller on an STM32L4R5ZI Cortex-M4 at 72 MHz.
+
+        '
+      table_xviii_software_delays_ms:
+        columns:
+        - function
+        - matlab_ms
+        - microcontroller_ms
+        rows:
+        - - B-dot controller
+          - 0.023
+          - 0.084
+        - - SGP4 orbit propagator
+          - 0.074
+          - 0.27
+        - - IGRF
+          - 0.13
+          - 0.47
+        - - Eclipse
+          - 0.0014
+          - 0.0051
+        - - Sun position
+          - 0.013
+          - 0.047
+        - - Wahba
+          - 4.047
+          - 14.77
+        - - Initial bias estimation
+          - 4.819
+          - 17.59
+        - - Kalman correct
+          - 3.359
+          - 12.26
+        - - Kalman predict
+          - 0.978
+          - 3.57
+        - - Quaternion control transformation
+          - 0.092
+          - 0.336
+        - - PD controller
+          - 0.075
+          - 0.274
+        - - Saturation of reaction wheel
+          - 0.567
+          - 2.07
+      hw_method: Sensor sampling periods taken as maximum delays. In practice zero because registers hold
+        ready data. Actuator delays unknown.
+      table_xix_hardware_delays:
+        columns:
+        - component
+        - sampling_frequency_Hz
+        - max_delay_ms
+        rows:
+        - - MEMS gyroscope ADXRS453
+          - 485
+          - 2.1
+        - - Magnetometer RM3100
+          - 300
+          - 3.3
+        - - Coarse sun sensor
+          - no data
+          - no data
+        - - Magnetorquers
+          - no data
+          - no data
+        - - Reaction wheel
+          - no data
+          - no data
+    sampling_times:
+      id: 6.2.8
+      detumbling: Slot 1 empty. Magnetometer at slots 2 and 3 (10 Hz). Dipole computed at 0.3 s and applied
+        for the next 7 slots (10 Hz).
+      nominal: 'Slot 1 at 1 Hz: SGP4, magnetic field, sun position, eclipse, albedo. Then three rounds
+        at 10 Hz of sensor read, MEKF correct, MEKF predict. Then seven torque commands at 10 Hz split
+        between actuators.
+
+        '
+      requirements_closeout:
+      - id: ADCS-FUN-150
+        text: Kalman Filter and sensor measurement acquisition shall run at a frequency of at least 10
+          Hz.
+        status: Compliant at Phase C since all simulation analyses use 10 Hz.
+        reference: Section 6.3
+      - id: ADCS-FUN-160
+        text: The ADCS control sequence shall run at a frequency of at least 10 Hz.
+        status: Compliant at Phase C since all simulation analyses use 10 Hz.
+        reference: Section 6.3
+  - id: '6.3'
+    title: Analyses
+    pages: 96-97
+    table_xx_nominal_parameters:
+      columns:
+      - parameter
+      - value
+      - unit
+      rows:
+      - - Orbits
+        - 2
+        - ''
+      - - q_desired
+        - '[1, 0, 0, 0]'
+        - ''
+      - - Satellite initial angular velocity
+        - varying
+        - rad/s
+      - - B-dot gain
+        - 1
+        - ''
+      - - PD Kp gain
+        - 1e-5 diag([20, 100, 90])
+        - ''
+      - - PD Kd gain
+        - 1e-4 diag([90, 90, 90])
+        - ''
+      - - PD Kp gain during eclipse
+        - 1.2 Kp
+        - ''
+      - - PD Kd gain during eclipse
+        - 20 Kd
+        - ''
+      - - Q variance
+        - 0.5e-5 eye(6, 6)
+        - ''
+      - - Q variance during eclipse
+        - 6x6 matrix
+        - ''
+      - - R variance
+        - 6x6 diagonal matrix
+        - ''
+      - - R variance during eclipse
+        - 1e5 R_variance
+        - ''
+      - - Magnetorquers maximum magnetic dipole
+        - 0.2
+        - Am2
+      - - Reaction wheel maximum torque
+        - 1e-4
+        - Nm
+      - - Reaction wheel inertia
+        - 1.9e-06
+        - kgm2
+      - - Reaction wheel Coulomb friction constant
+        - 1.9e-07
+        - Nm
+      - - Reaction wheel viscous friction constant
+        - 1.9e-09
+        - Nms
+      - - Reaction wheel desaturation limit
+        - 10000
+        - rpm
+    gain_tuning:
+      id: 6.3.1
+      text: 'PD gains tuned with the MATLAB Genetic Algorithm toolbox to minimise absolute performance
+        error, for all SSO TLEs at 500 km and 600 km and all LTANs. MEKF Q and R tuned manually.
+
+        '
+  - id: '6.4'
+    title: Simulation Performance campaign plan and results
+    pages: 98-127
+    nominal_scenarios:
+      id: 6.4.1
+      detumbling:
+        id: 6.4.1.1
+        setup: Total AOCS Simulation. Updated inertia matrix. Initial rate [pi/6, -pi/6, pi/6]. SSO TLE.
+          22180 s, 4 orbits.
+        figure:
+          number: 90
+          page: 98
+          caption: Nominal Detumbling
+          panels:
+            a_velocities: omega1 oscillates +/-0.5 at start, holds near 0.3, decays to 0 by 1e4 s. omega2
+              +/-0.5, decays by 4000 s. omega3 from 0.5 to 0 by 3000 s.
+            b_bdot_approximation: Noisy +/-0.5, decaying.
+            c_magnetic_dipole: Saturated +/-0.2 for the first 2000 s, noisy +/-0.1 until 1e4 s, then small.
+            d_magnitude: From 0.9 to 0 by 1.2e4 s with steps at 0.6 (3000 s) and 0.3 (5000 s).
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig090.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig090_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig090_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig090_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig090_d.png
+      nominal:
+        id: 6.4.1.2
+        setup: Total AOCS Simulation. SSO TLEs. Updated inertia matrix. 11090 s, 2 orbits.
+        figures:
+        - number: 91
+          page: 99
+          caption: Nominal Mode [1]
+          panels:
+            a_quaternion: q1 near 1 with dips to 0 at 3000 to 4500 s and 8500 to 9500 s. q2, q3, q4 swing
+              +/-1 in those windows.
+            b_velocities: omega1 +/-0.02. omega2 +/-0.02. omega3 up to 0.04 at 8500 s.
+            c_mekf_estimation: Seven states, true (blue) versus estimate (magenta). Close except during
+              eclipse.
+            d_rw_and_torques: RW speed between -4000 and +4000 rpm. Magnetic torques +/-1e-5 Nm. RW torque
+              +/-1e-4 Nm.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig091.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig091_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig091_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig091_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig091_d.png
+        - number: 92
+          page: 100
+          caption: Nominal Mode [2]
+          panels:
+            a_ake: Angle bursts +/-200 deg at 3000 to 3500 s and 8500 to 10000 s. Velocity errors +/-0.1.
+            b_ape: Z +/-200 deg at 3000 to 4700 and 8500 to 9700 s. Y +/-100 deg. X +/-200 deg.
+            c_mke: X -10 to +50 deg. Y -70 to +10 deg. Z -30 to +60 deg.
+            d_mpe: X -100 to +80 deg. Y -70 to +10 deg. Z -50 to +50 deg.
+            e_disturbances: +/-2e-6 Nm per axis, slow wave plus noise.
+            f_eclipse: Active at about 2300 to 4400 s and 8100 to 10300 s.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig092.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig092_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig092_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig092_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig092_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig092_e.png
+            f: local/extraction_pipeline/figures/DDJF_AOCS/fig092_f.png
+        conclusion: Pointing requirements per TS-VCD are met outside eclipse. Pointing and knowledge degrade
+          in eclipse.
+        requirements_closeout:
+          status_all: Compliant at Phase C. Results from MATLAB simulation in attached figure.
+          rows:
+          - id: ADCS-FUN-030
+            text: Absolute attitude pointing accuracy shall be less than 20 deg on Pitch and Yaw axis
+              during subsystem Nominal Mode.
+            reference: Fig. 92b (p. 100)
+          - id: ADCS-FUN-040
+            text: Absolute attitude pointing accuracy shall be less than 20 deg on Roll axis during subsystem
+              Nominal Mode.
+            reference: Fig. 92b (p. 100)
+          - id: ADCS-FUN-050
+            text: Absolute angular rate shall be less than 0.13 rad/s on each axis during subsystem Nominal
+              Mode.
+            reference: Fig. 91b (p. 99)
+          - id: ADCS-FUN-130
+            text: The ADCS shall have a minimum on-board attitude knowledge performance of 7 deg on the
+              X, Y and Z axes.
+            reference: Fig. 92a (p. 100)
+          - id: SYS-FUN-060
+            text: The spacecraft shall use an attitude determination and control system to achieve a pointing
+              accuracy within 20 degrees.
+            reference: Fig. 92b (p. 100)
+      sun_pointing:
+        id: 6.4.1.3
+        setup: For a failing power budget. 11090 s, 2 orbits. SSO TLE.
+        figure:
+          number: 93
+          page: 102
+          caption: Sun Pointing
+          panels:
+            a_ape: Z +/-60 deg at start, settles +/-20 deg. Y +/-50 settles +/-10. X +/-50 settles +/-10.
+              Transients at 0 to 3000 s and 7500 to 8500 s.
+            b_velocities: omega1 up to 0.02 at 2800 s. omega2 +/-0.02. omega3 +/-0.02 noisy.
+            c_mpe: X -40 to +30 deg. Y +/-20 deg. Z -30 to +25 deg.
+            d_rpe: +/-50 deg on all axes, largest before 3000 s.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig093.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig093_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig093_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig093_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig093_d.png
+    worst_case_scenarios:
+      id: 6.4.2
+      purpose: 'Demonstrate stability with non-linearities (wheel saturation), parameter variation, wrong
+        measurements and estimates, actuator failures, and detumbling from high rates.
+
+        '
+      cases:
+      - id: 6.4.2.1
+        title: Detumbling high initial angular velocities
+        setup: Total AOCS Simulation, 33270 s (6 orbits), SSO TLE.
+        figures:
+        - number: 94
+          page: 103
+          caption: Detumbling from pi/2 rad/sec on each axis initially
+          panels:
+            a_velocities: omega1 +/-2 at start, then a slow drift from -1 to 0.3. omega2 +/-2 decays by
+              7000 s. omega3 from 2 to 0 by 5000 s.
+            b_bdot_approximation: x oscillates slowly +/-0.5 decaying. y and z noisy decaying.
+            c_magnetic_dipole: x saturated +/-0.2 until 1e4 s. y and z saturated until 2.5e4 s.
+            d_magnitude: From 2.7 to 0 at 3e4 s.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig094.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig094_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig094_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig094_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig094_d.png
+        - number: 95
+          page: 104
+          caption: Detumbling from 2 pi/3 rad/sec on each axis initially
+          panels:
+            a_velocities: omega1 +/-4 at start, then slow drift from -1 to +1 by 3.3e4 s. omega2 +/-4
+              decays by 1e4 s. omega3 from 2 to 0 by 7000 s.
+            b_bdot_approximation: x slow oscillation decaying. y and z noisy decaying.
+            c_magnetic_dipole: x saturated until 1.5e4 s. y and z saturated for the whole run.
+            d_magnitude: From 3.2 down to about 0.4 at the end of the run.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig095.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig095_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig095_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig095_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig095_d.png
+        conclusion: Text states B-dot detumbles within 6 orbits maximum from high initial rates.
+      - id: 6.4.2.2
+        title: Unrealistic eclipse duration
+        setup: 3000 s eclipse. SSO 600 km 11 PM TLE.
+        figures:
+        - number: 96
+          page: 105
+          caption: Unrealistic Eclipse - SSO orbit [1]
+          panels:
+            a_eclipse: Value 2 from about 2000 to 5000 s (axis labelled x1e4).
+            b_satellite_position: Latitude from 50 deg down to -83 at 2300 s, up to 83 at 5100 s. Longitude
+              with a wrap at 5000 s. Altitude 4.95e5 to 5.21e5 m.
+            c_mekf_estimation: Seven states tracked closely.
+            d_ake: Angle bursts +/-200 deg between 1300 and 3900 s. Velocity errors +/-0.1.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig096.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig096_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig096_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig096_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig096_d.png
+        - number: 97
+          page: 106
+          caption: Unrealistic Eclipse - SSO orbit [2]
+          panels:
+            a_pointing_quaternion: q1 dips to 0 between 2000 and 3800 s. q2 to q4 swing.
+            b_torques_and_rw: Magnetic torques +/-1e-5 Nm. RW speed up to 6000 rpm at 4000 to 5000 s.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig097.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig097_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig097_b.png
+        - number: 98
+          page: 106
+          caption: Unrealistic Eclipse - SSO orbit [3]
+          panels:
+            a_ape: Z +/-200 deg at 2500 to 3800 s. Y +/-100 deg. X +/-200 deg at 2000 to 2700 s.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig098.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig098_a.png
+        conclusion: Pointing and estimation errors are small outside eclipse and considered sufficient.
+      - id: 6.4.2.3
+        title: Random estimation spikes in MEKF
+        setup: 100 spikes in MEKF every 500 s.
+        figures:
+        - number: 99
+          page: 107
+          caption: Random estimation spikes [1]
+          panels:
+            a_eclipse: Constant 0.
+            b_state_estimation: True versus estimate tracked.
+            c_ake: Angle noise +/-5 deg with bursts at 2500 and 5000 s. Velocity errors +/-0.05.
+            d_ape: Z +/-30 deg (dip -30 at 2500 s). Y +/-40 deg. X -50 to +100 deg (peak at 2500 s).
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig099.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig099_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig099_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig099_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig099_d.png
+        - number: 100
+          page: 108
+          caption: Random estimation spikes [2]
+          panels:
+            a_quaternion: q1 between 0.7 and 1 (dip at 2500 s). q2 +/-0.5. q3 +/-0.4. q4 +/-0.2.
+            b_rke: Noise.
+            c_rpe: X +/-40 deg. Y +/-40 deg. Z +/-50 deg.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig100.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig100_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig100_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig100_c.png
+        conclusion: MEKF reconverges with high accuracy in a short time.
+      - id: 6.4.2.4
+        title: Random measurement spikes from sensors
+        setup: Sensors give random values for 10 s every 500 s.
+        figure:
+          number: 101
+          page: 109
+          caption: Random measurement spikes
+          panels:
+            a_state_estimation: Tracked.
+            b_ake: Noise.
+            c_ape: Z -40 to +20 deg. Y +/-40 deg. X -50 to +100 deg.
+            d_quaternion: q1 0.7 to 1.
+            e_velocities: omega1 +/-6e-3. omega2 +/-0.01. omega3 +/-0.02.
+            f_magnetic_torques: +/-1e-5 Nm.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig101.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig101_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig101_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig101_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig101_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig101_e.png
+            f: local/extraction_pipeline/figures/DDJF_AOCS/fig101_f.png
+        conclusion: MEKF reconverges. Pointing error minimised in a short time.
+      - id: 6.4.2.5
+        title: Desired quaternion change
+        setup: Desired quaternion [0.4, 0.3, -0.7, 0.5] instead of identity. SSO.
+        figures:
+        - number: 102
+          page: 110
+          caption: Q_desired = [0.4, 0.3, -0.7, 0.5] - SSO [1]
+          panels:
+            a_ake: Bursts at 3500 and 8500 to 10000 s.
+            b_ape: Z +/-200 deg at 3800 to 4500 and 8500 to 10000 s. Y +/-100 deg. X +/-200 deg.
+            c_mke: X -60 to +40 deg. Y -40 to +20 deg. Z -100 to +50 deg.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig102.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig102_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig102_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig102_c.png
+        - number: 103
+          page: 111
+          caption: Q_desired = [0.4, 0.3, -0.7, 0.5] - SSO [2]
+          panels:
+            a_quaternion: Strong oscillation at 8500 to 10000 s.
+            b_mekf_state_estimation: Tracked.
+            c_rpe: X +/-300 deg. Y +/-100 deg. Z +/-300 deg.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig103.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig103_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig103_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig103_c.png
+        conclusion: Determination and control accuracy considered sufficient.
+      - id: 6.4.2.6
+        title: Variation of Deadzone Limits
+        purpose: Verify the dead-zone model.
+        common_panels: RW angular velocity, torques, velocities, quaternion, APE.
+        figures:
+        - number: 104
+          page: 112
+          caption: Deadzone Limit = +/-300 rpm
+          description: 'RW speed -4500 to +5000 rpm (dip at 2000 s, peaks at 5300 and 10500 s). Magnetic
+            torques +/-1e-5, RW torque +/-1e-4 Nm. omega1 +/-0.02, omega2 +/-0.03, omega3 -0.04 to 0.06.
+            q1 dips at 2500 to 4500 and 8500 to 10000 s. APE Z +/-200 deg in those windows, Y +/-100,
+            X +/-200.
+
+            '
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig104.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig104_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig104_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig104_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig104_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig104_e.png
+        - number: 105
+          page: 113
+          caption: Deadzone Limit = +/-400 rpm
+          description: RW speed -3000 to +4500 rpm. Same error pattern as +/-300.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig105.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig105_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig105_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig105_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig105_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig105_e.png
+        - number: 106
+          page: 114
+          caption: Deadzone Limit = +/-500 rpm
+          description: RW speed -4000 to +5000 rpm. Same error pattern.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig106.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig106_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig106_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig106_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig106_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig106_e.png
+        conclusion: Dead-zone behaviour does not affect pointing accuracy.
+      - id: 6.4.2.7
+        title: Variation of Reaction Wheel Frictions
+        purpose: Friction unknown until the component is acquired. Dead-zone +/-300 rpm.
+        figures:
+        - number: 107
+          page: 115
+          caption: b_friction = 1.9e-10 Nms, c_friction = 1.9e-7 Nm
+          description: RW speed climbs to 12500 rpm near 10000 s. Velocities +/-0.015. APE Z spike at
+            4000 s and 8000 to 9000 s. X large 8000 to 9000 s.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig107.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig107_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig107_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig107_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig107_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig107_e.png
+        - number: 108
+          page: 116
+          caption: b_friction = 1.9e-9 Nms, c_friction = 9.5e-7 Nm
+          description: RW speed -4000 to +7500 rpm (peak at 10500 s). APE bursts 2500 to 4000 and 8000
+            to 10000 s.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig108.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig108_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig108_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig108_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig108_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig108_e.png
+        - number: 109
+          page: 117
+          caption: b_friction = 9.5e-9 Nms, c_friction = 1.9e-7 Nm
+          description: RW speed -4500 to +5000 rpm. APE bursts 2500 to 4500 and 8500 to 9500 s.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig109.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig109_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig109_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig109_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig109_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig109_e.png
+        conclusion: Friction variation does not affect pointing accuracy.
+      - id: 6.4.2.8
+        title: Failure of Reaction Wheel during a Time Interval
+        setup: Wheel disabled for a window. 11090 s (2 orbits). SSO TLE.
+        figures:
+        - number: 110
+          page: 118
+          caption: RW_failure (Time Interval = [100 - 3000] sec)
+          description: RW speed 0 until 3000 s, then -4000 to +5500 rpm. APE X +/-200 deg during the failure
+            and at 8500 to 9500 s.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig110.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig110_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig110_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig110_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig110_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig110_e.png
+        - number: 111
+          page: 119
+          caption: RW_failure (Time Interval = [2000 - 5000] sec)
+          description: RW speed dips to -4500 at 2000 s, then 0 from 2500 to 5000 s, then -4000 to +3000.
+            APE Z jumps at 3000 and 5800 s.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig111.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig111_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig111_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig111_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig111_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig111_e.png
+        - number: 112
+          page: 120
+          caption: RW_failure (Time Interval = [1000 - 6000] sec)
+          description: RW speed 0 from 1000 to 6000 s, then -3000 to +3000. APE Z +/-200 deg at 3000,
+            6000 and 8500 s. X large.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig112.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig112_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig112_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig112_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig112_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig112_e.png
+        conclusion: Pointing degrades during the failure. Nadir pointing is recovered afterwards with
+          some error.
+      - id: 6.4.2.9
+        title: Failure of Magnetorquers during a Time Interval
+        setup: Magnetorquers disabled for a window in the B-dot simulation. 11090 s (2 orbits) and 22180
+          s (4 orbits). SSO TLE.
+        figures:
+        - number: 113
+          page: 121
+          caption: MTQ_failure during AOCS Detumbling Mode (Time Interval = [1000 - 3000] sec)
+          panels:
+            a_magnetic_dipole: Zero between 1000 and 3000 s. Saturated +/-0.2 otherwise until 4000 s,
+              then decaying oscillation.
+            b_magnitude: From 0.9 to 0.67 at 1000 s. Flat plateau to 3000 s. Then down to 0.07 by 11000
+              s.
+            c_velocities: x and y oscillate +/-0.5 to 1 until 3500 s, then decay. z from 0.5 to a 0.2
+              plateau, then 0.
+            d_bdot_approximation: Noisy, follows the true rates.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig113.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig113_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig113_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig113_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig113_d.png
+        - number: 114
+          page: 122
+          caption: MTQ_failure during AOCS Detumbling Mode (Time Interval = [1000 - 5000] sec); the heading
+            above says [2000 - 12000] sec
+          panels:
+            a_labelled_magnetic_dipole: Shows velocities, same plot as panel c.
+            b_magnitude: From 0.9 to 0.55 at 2000 s. Flat to 1.2e4 s. Then down to 0.02 at 2.2e4 s.
+            c_velocities: omega1 holds a 0.5 plateau from 2000 to 12000 s, then decays to 0 by 2.2e4 s.
+              omega2 oscillates +/-0.5 during the plateau. omega3 0.5 down to +/-0.2 oscillation.
+            d_bdot_approximation: Noisy, decaying.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig114.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig114_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig114_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig114_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig114_d.png
+        conclusion: Attitude is affected during the failure. Final attitude remains almost intact.
+      - id: 6.4.2.10
+        title: Nominal mode using only magnetic actuation (N-02)
+        figure:
+          number: 115
+          page: 123
+          caption: No printed caption. Text refers to Figure 115a, 115e, 115f.
+          panels:
+            a_ape: Z +/-200 deg, Y +/-100 deg, X +/-200 deg. Large and frequent over about 16600 s.
+            b_ake: Bursts in three eclipses at about 2000 to 3000, 8000 to 9000 and 13500 to 14500 s.
+            c_disturbances: +/-4e-6 Nm per axis.
+            d_eclipse: Three pulses.
+            e_labelled_magnetic_torques: Shows a four-panel quaternion plot.
+            f_angular_velocity: omega1 +/-0.02. omega2 +/-0.03. omega3 +/-0.06.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig115.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig115_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig115_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig115_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig115_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig115_e.png
+            f: local/extraction_pipeline/figures/DDJF_AOCS/fig115_f.png
+        conclusion: Pointing accuracy strongly degraded with magnetic actuation only. Nadir pointing reached
+          only in limited intervals outside eclipse.
+    complete_simulations:
+      id: 6.4.3
+      setup: Total AOCS Simulation for 2 TLEs. Detumbling from [pi/2, -pi/2, pi/2]. Nominal starts on
+        exit from detumbling and lasts 10 orbits.
+      runs:
+      - tle: SSO-500-11PM
+        figures:
+        - number: 116
+          page: 124
+          caption: Nominal Scenario 500 km LTAN 11 [1]
+          panels:
+            a_detumbling_velocities: x and y +/-2 rad/s, z from 1.6. omega1 drifts slowly from -1 to 0.3
+              by 2.5e4 s. omega2 and omega3 zero by 1e4 s.
+            b_nominal_velocities: +/-0.02, +/-0.03, +/-0.06 rad/s over 5.5e4 s.
+            c_quaternion: q1 near 1 with about ten dips, one per eclipse.
+            d_eclipse: Ten regular pulses.
+            e_ape: +/-200 deg spikes at each eclipse.
+            f_ake: Spikes at each eclipse.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig116.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig116_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig116_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig116_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig116_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig116_e.png
+            f: local/extraction_pipeline/figures/DDJF_AOCS/fig116_f.png
+        - number: 117
+          page: 125
+          caption: Nominal Scenario 500 km LTAN 11 [2]
+          panels:
+            a_mekf_estimation: Tracked.
+            b_rw_angular_velocity: Reaches +/-1.2e4 rpm. Peaks at 3.3e4, 3.8e4 and 5.5e4 s.
+            c_rpe: X +/-200 deg. Y +/-100 deg. Z +/-400 deg.
+            d_rke: Bursts at eclipses.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig117.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig117_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig117_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig117_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig117_d.png
+        median_ape_ci_deg:
+          columns:
+          - case
+          - Z
+          - Y
+          - X
+          rows:
+          - - Eclipse included
+            - '[9.0845, 9.2429]'
+            - '[9.8582, 9.9678]'
+            - '[31.6750, 31.8750]'
+          - - Eclipse not included
+            - '[3.4068, 3.4501]'
+            - '[4.4360, 4.4837]'
+            - '[24.3692, 24.5879]'
+        time_inside_comms_requirements:
+          eclipse_included: 51.27%
+          eclipse_not_included: 78.9%
+      - tle: SSO-600-11PM
+        figures:
+        - number: 118
+          page: 126
+          caption: Nominal Scenario 600km LTAN 11 [1]
+          panels:
+            a_detumbling_velocities: +/-3 rad/s. Same pattern as 500 km.
+            b_nominal_velocities: +/-0.03, +/-0.03, +/-0.06 rad/s.
+            c_quaternion: q1 near 1 with dips at each eclipse.
+            d_eclipse: Ten regular pulses.
+            e_ape: +/-200 deg spikes at each eclipse.
+            f_ake: Spikes at each eclipse.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig118.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig118_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig118_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig118_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig118_d.png
+            e: local/extraction_pipeline/figures/DDJF_AOCS/fig118_e.png
+            f: local/extraction_pipeline/figures/DDJF_AOCS/fig118_f.png
+        - number: 119
+          page: 127
+          caption: Nominal Scenario 600km LTAN 11 [2]
+          panels:
+            a_mekf_estimation: Tracked.
+            b_rw_angular_velocity: Between -6000 and +5000 rpm.
+            c_rpe: X +/-300 deg. Y +/-100 deg. Z +/-400 deg.
+            d_rke: Bursts at eclipses.
+          file: local/extraction_pipeline/figures/DDJF_AOCS/fig119.png
+          panel_files:
+            a: local/extraction_pipeline/figures/DDJF_AOCS/fig119_a.png
+            b: local/extraction_pipeline/figures/DDJF_AOCS/fig119_b.png
+            c: local/extraction_pipeline/figures/DDJF_AOCS/fig119_c.png
+            d: local/extraction_pipeline/figures/DDJF_AOCS/fig119_d.png
+        median_ape_ci_deg:
+          columns:
+          - case
+          - Z
+          - Y
+          - X
+          rows:
+          - - Eclipse included
+            - '[10.9331, 11.0726]'
+            - '[10.5677, 10.6756]'
+            - '[28.1624, 28.4132]'
+          - - Eclipse not included
+            - '[5.1791, 5.2398]'
+            - '[6.1340, 6.1861]'
+            - '[24.3075, 24.4293]'
+        time_fulfilling_comms_requirements:
+          eclipse_included: 52%
+          eclipse_not_included: 79%
+- id: '7'
+  title: Variables Table
+  pages: 128-129
+  table_xxi:
+    columns:
+    - group
+    - variable
+    - name
+    - value
+    - unit
+    rows:
+    - - General
+      - Satellite mass
+      - m
+      - 4
+      - kg
+    - - General
+      - Inertia matrix
+      - I
+      - '[[0.0412, 0.0000, 0.0014], [0.0000, 0.0410, 0.0000], [0.0014, 0.0000, 0.0070]]'
+      - kgm2
+    - - General
+      - Centre of mass
+      - Cm
+      - '[0.00415, 0.00116, 0.0016]'
+      - m
+    - - General
+      - Earth radius
+      - Re
+      - 6371200
+      - m
+    - - General
+      - Satellite altitude
+      - Rs
+      - 500
+      - km
+    - - General
+      - Gravitational constant
+      - G
+      - 6.67428e-11
+      - m3 kg-1 s-2
+    - - General
+      - Earth mass
+      - M
+      - 5.972e24
+      - kg
+    - - General
+      - Satellite angular velocity relative to Earth
+      - w_o
+      - 0.001108
+      - rad/s
+    - - General
+      - Satellite linear velocity in orbit
+      - v_satellite
+      - 7616.33
+      - m/s
+    - - General
+      - Orbit period
+      - orbit_period
+      - 5545
+      - s
+    - - General
+      - Initial angular velocity on each axis in body frame
+      - vRot0
+      - varying
+      - rad/s
+    - - Determination
+      - Process covariance matrix
+      - Q
+      - 6x6 matrix
+      - ''
+    - - Determination
+      - Noise covariance matrix
+      - R
+      - 6x6 diagonal matrix
+      - ''
+    - - Determination
+      - Magnetometer noise
+      - m_noise
+      - sqrt([1.83e-6, 1.83e-6, 1.83e-6])
+      - ''
+    - - Determination
+      - Coarse sun sensor noise
+      - css_noise
+      - 0.01
+      - ''
+    - - Determination
+      - Gyroscope noise
+      - gyro_noise
+      - 0.0026
+      - ''
+    - - Determination
+      - Gyroscope bias drift
+      - gyro_bias
+      - 0.0007757
+      - ''
+    - - Control
+      - Kp gain for PD controller
+      - Kp_gain
+      - '[20, 100, 90] 1e-5'
+      - ''
+    - - Control
+      - Kd gain for PD controller
+      - Kd_gain
+      - '[90, 90, 90] 1e-4'
+      - ''
+    - - Control
+      - Kp gain during eclipse
+      - ''
+      - 1.2 Kp_gain
+      - ''
+    - - Control
+      - Kd gain during eclipse
+      - ''
+      - 20 Kd_gain
+      - ''
+    - - Control
+      - Kp gain for B-dot controller
+      - Kp_gain_bdot
+      - 1
+      - ''
+    - - Control
+      - Desired quaternion
+      - x_desired
+      - '[1, 0, 0, 0]'
+      - ''
+    - - Control
+      - Magnetic field data from magnetometers
+      - B_body
+      - varying
+      - T
+    - - Control
+      - Initial orientation quaternion
+      - q
+      - varying
+      - ''
+    - - Magnetorquer
+      - Core diameter
+      - ''
+      - '[10, 10, -]'
+      - mm
+    - - Magnetorquer
+      - Length
+      - ''
+      - '[70, 70, 70]'
+      - mm
+    - - Magnetorquer
+      - Width
+      - ''
+      - '[-, -, 10]'
+      - mm
+    - - Magnetorquer
+      - Height
+      - ''
+      - '[-, -, 4]'
+      - mm
+    - - Magnetorquer
+      - Area enclosed by the coil
+      - A_coils
+      - '[0.002199, 0.002199, 0.001566]'
+      - mm2
+    - - Magnetorquer
+      - Maximum magnetic dipole
+      - m
+      - '[0.2, 0.2, 0.2]'
+      - Am2
+    - - Magnetorquer
+      - Wire turns
+      - N_coils
+      - '[400, 400, 800]'
+      - ''
+    - - Magnetorquer
+      - Resistance
+      - R_coils
+      - '[110, 110, 31.32]'
+      - Ohm
+    - - Reaction wheel
+      - Maximum torque
+      - ''
+      - 1e-4
+      - Nm
+    - - Reaction wheel
+      - Inertia
+      - Jw
+      - 1.9e-06
+      - kgm2
+    - - Reaction wheel
+      - Coulomb friction constant
+      - c_friction
+      - 1.9e-07
+      - Nm
+    - - Reaction wheel
+      - Viscous friction constant
+      - b_friction
+      - 1.9e-09
+      - Nms
+    - - Reaction wheel
+      - Deadzone limit
+      - lim_dz
+      - '[-300, 300]'
+      - rpm
+    - - Reaction wheel
+      - Desaturation limit
+      - ''
+      - 10000
+      - rpm
+    - - Reaction wheel
+      - Armature resistance
+      - Rb
+      - 10
+      - Ohm
+    - - Reaction wheel
+      - Motor torque constant
+      - Km
+      - 2e-4
+      - Nm/A
+defects_noted:
+- Section 1 Quick Facts Table is empty (p. 11).
+- Broken cross-references "??" on pp. 3, 20, 88 and 92. The interface table, the magnetorquer specification
+  table and the dead-zone figure are missing.
+- Figures 28 to 41 overflow the right page edge (pp. 38-41). Figures 29, 31, 33, 35, 37, 39 and 41 are
+  not visible.
+- Figure 115 has no printed caption (p. 123). Panel (e) is labelled "Magnetic Torques" but shows a quaternion.
+- Figure 114 heading says [2000, 12000] s. The caption says [1000, 5000] s. Panels (a) and (c) are identical
+  velocity plots.
+- Figure 78 is captioned "NED Frame" but shows the orbit frame (p. 77).
+- Jw sweep text values (9.5e-6, 9.5e-7, 1.9e-7) disagree with the figure values (9.5e-7, 3.8e-7) (pp.
+  38-39).
+- Reaction wheel axis is "perpendicular to the Z axis" on p. 19 and on the Z axis on pp. 70 and 91.
+- Parameter change note reads "0.2 Am2 instead of 0.2 Am2" (p. 76).
+- Nominal magnetometer noise budget states 0.42 T (p. 47). The unit is implausible next to the 5.5e-6
+  T detumbling value.
+- ADCS-FUN-220 refers to "fine sun sensors" while the design has only coarse sensors (p. 12).
+- Reaction wheel momentum storage is 0.3 mNms on p. 90 but Table VII lists 1.5, 3.0 or 6.0 mNms.
+- Figure 3 places the Magnetorquers Board above the ADCS/OBC Board. Section 2.2.2.1 says the iMTQ is integrated
+  below the ADCS/OBC board.

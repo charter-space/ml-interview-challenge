@@ -1,0 +1,24 @@
+[submodule "gr.spacedot.acubesat/electrical-power-supply/power-budget"]
+	path = gr.spacedot.acubesat/electrical-power-supply/power-budget
+	url = https://gitlab.com/acubesat/eps/power-budget.git
+[submodule "gr.spacedot.acubesat/systems-engineering/fmea"]
+	path = gr.spacedot.acubesat/systems-engineering/fmea
+	url = https://gitlab.com/acubesat/systems-engineering/fmea.git
+[submodule "gr.spacedot.acubesat/systems-engineering/functional-architecture"]
+	path = gr.spacedot.acubesat/systems-engineering/functional-architecture
+	url = https://gitlab.com/acubesat/systems-engineering/functional-architecture.git
+[submodule "gr.spacedot.acubesat/systems-engineering/harness-and-gse"]
+	path = gr.spacedot.acubesat/systems-engineering/harness-and-gse
+	url = https://gitlab.com/acubesat/systems-engineering/harness-and-gse.git
+[submodule "gr.spacedot.acubesat/systems-engineering/maiv-plan"]
+	path = gr.spacedot.acubesat/systems-engineering/maiv-plan
+	url = https://gitlab.com/acubesat/systems-engineering/maiv-plan.git
+[submodule "gr.spacedot.acubesat/systems-engineering/physical-architecture"]
+	path = gr.spacedot.acubesat/systems-engineering/physical-architecture
+	url = https://gitlab.com/acubesat/systems-engineering/physical-architecture.git
+[submodule "gr.spacedot.acubesat/systems-engineering/ts-vcd"]
+	path = gr.spacedot.acubesat/systems-engineering/ts-vcd
+	url = https://gitlab.com/acubesat/systems-engineering/ts-vcd.git
+[submodule "gr.spacedot.acubesat/thermal/component-tests"]
+	path = gr.spacedot.acubesat/thermal/component-tests
+	url = https://gitlab.com/acubesat/thermal/component-tests.git
